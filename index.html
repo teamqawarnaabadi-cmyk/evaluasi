@@ -314,7 +314,7 @@ async function mulaiAtauLanjut() {
   const j = await api('mulai', { kode: S.kode, identitas: S.identitas }, { maks: 20, saatUlang: () => tirai('Server sedang ramai, mohon tunggu… (otomatis mencoba lagi). Waktu mengerjakan belum berjalan.') });
   tirai(); $('btnMulai').disabled = false;
   if (!j.ok) {
-    if (j.selesai) { hapus(); tampil('L1'); $('salahKode').textContent = j.pesan; return; }
+    if (j.selesai || j.hilang) { hapus(); tampil('L1'); $('salahKode').textContent = j.pesan; return; }
     if ($('L3').classList.contains('aktif')) $('salahMulai').textContent = j.pesan; else { tampil('L1'); $('salahKode').textContent = j.pesan; }
     return;
   }
@@ -417,6 +417,7 @@ async function kirimJawaban(otomatis) {
     $('btnKembaliSoal').style.display = 'none';
     $('btnKirim').textContent = 'Coba kirim lagi';
     $('btnKirim').onclick = () => kirimJawaban(false);
+    if (j.hilang) { tombolUlang('salahKirim'); $('btnKirim').style.display = 'none'; }
     return;
   }
   S.terkirim = true; $('tandaAir').style.display = 'none';
@@ -482,7 +483,7 @@ $('btnKirimAnonim').onclick = async () => {
   const j = await api('kirimAnonim', { kode: S.kode, idPeserta: S.idPeserta, baris: S.baris, nip: S.identitas.nip, jawaban: jaw },
     { maks: -1, saatUlang: () => tirai('Belum terkirim, mencoba lagi… Jangan tutup halaman ini.') });
   tirai(); $('btnKirimAnonim').disabled = false;
-  if (!j.ok) { $('salahAnonim').textContent = j.pesan; return; }
+  if (!j.ok) { $('salahAnonim').textContent = j.pesan; if (j.hilang) tombolUlang('salahAnonim'); return; }
   selesai();
 };
 
@@ -499,6 +500,16 @@ function pasangTandaAir() {
 document.addEventListener('contextmenu', e => { if (S.tahap === 'soal') e.preventDefault(); });
 ['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => { if (S.tahap === 'soal') e.preventDefault(); }));
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['p', 'c', 's'].includes(e.key.toLowerCase()) && S.tahap === 'soal') e.preventDefault(); });
+
+/* Bila sesi/pengerjaan sudah dihapus admin: tawarkan mulai dari awal (hapus simpanan di perangkat) */
+function tombolUlang(idSalah) {
+  const el = $(idSalah);
+  el.innerHTML = esc(el.textContent) + '<br><span class="kecil">Simpanan jawaban di perangkat ini tidak bisa dikirim lagi.</span><br><button class="utama" style="margin-top:10px">Mulai dari awal</button>';
+  el.querySelector('button').onclick = () => {
+    if (!confirm('Hapus simpanan di perangkat ini dan kembali ke halaman awal?')) return;
+    hapus(); location.reload();
+  };
+}
 
 /* ================= Saat halaman dibuka: lanjutkan bila ada ================= */
 (function awal() {
