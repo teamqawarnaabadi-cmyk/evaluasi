@@ -418,6 +418,7 @@ async function kirimJawaban(otomatis) {
     $('btnKirim').textContent = 'Coba kirim lagi';
     $('btnKirim').onclick = () => kirimJawaban(false);
     if (j.hilang) { tombolUlang('salahKirim'); $('btnKirim').style.display = 'none'; }
+    if (j.terlambat) tautanKeluar('salahKirim');
     return;
   }
   S.terkirim = true; $('tandaAir').style.display = 'none';
@@ -507,6 +508,17 @@ function tombolUlang(idSalah) {
   el.innerHTML = esc(el.textContent) + '<br><span class="kecil">Simpanan jawaban di perangkat ini tidak bisa dikirim lagi.</span><br><button class="utama" style="margin-top:10px">Mulai dari awal</button>';
   el.querySelector('button').onclick = () => {
     if (!confirm('Hapus simpanan di perangkat ini dan kembali ke halaman awal?')) return;
+    hapus(); location.reload();
+  };
+}
+
+/* Terlambat & admin tidak memperpanjang: karyawan bisa membersihkan perangkatnya sendiri */
+function tautanKeluar(idSalah) {
+  const el = $(idSalah);
+  el.insertAdjacentHTML('beforeend', '<div class="kecil" style="margin-top:12px;color:#64748b">Admin tidak memperpanjang waktu? <a href="#" id="lnkKeluar" style="color:#64748b">Hapus simpanan &amp; keluar</a></div>');
+  $('lnkKeluar').onclick = e => {
+    e.preventDefault();
+    if (!confirm('Jawaban di perangkat ini akan hilang dan tidak bisa dikirim lagi.\n\nLanjutkan hanya jika admin sudah memberi tahu bahwa waktu tidak diperpanjang.')) return;
     hapus(); location.reload();
   };
 }
