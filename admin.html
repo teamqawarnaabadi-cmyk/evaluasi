@@ -421,9 +421,10 @@
     </div>
     <div class="kartu">
       <h2>Bersihkan Data Uji Coba</h2>
-      <p class="kecil">Menghapus <b>seluruh</b> data satu batch: sesi, foto soal, peserta, jawaban, dan jawaban anonim. Gunakan untuk data uji coba atau data CONTOH sebelum batch resmi dimulai. <b>Tidak bisa dibatalkan.</b></p>
+      <p class="kecil">Menghapus data satu batch (untuk satu jabatan atau semua jabatan): sesi, foto soal, peserta, jawaban, dan jawaban anonim. Gunakan untuk data uji coba atau data CONTOH sebelum batch resmi dimulai. <b>Tidak bisa dibatalkan.</b></p>
       <div class="grid2">
         <div><label class="judul">Batch</label><select id="hBatch"></select></div>
+        <div><label class="judul">Jabatan</label><select id="hJabatan"><option value="">Semua Jabatan Di Batch Ini</option></select></div>
         <div><label class="judul">Ketik Ulang Nama Batch Untuk Konfirmasi</label><input type="text" id="hKonfirmasi"></div>
       </div>
       <div class="salah" id="salahHapus"></div><div class="berhasil" id="okHapus"></div>
@@ -1378,13 +1379,20 @@ $('ubWord').onclick = async () => {
 function isiPilihanHapus() {
   const b = unik((DATA.sesi || []).map(s => s.batch));
   $('hBatch').innerHTML = '<option value="">— Pilih Batch —</option>' + b.map(x => `<option>${esc(x)}</option>`).join('');
+  isiJabatanHapus();
 }
+function isiJabatanHapus() {
+  const j = unik((DATA.sesi || []).filter(s => s.batch === $('hBatch').value).map(s => s.jabatan));
+  $('hJabatan').innerHTML = '<option value="">Semua Jabatan Di Batch Ini' + (j.length > 1 ? ` (${j.join(', ')})` : '') + '</option>' + j.map(x => `<option>${esc(x)}</option>`).join('');
+}
+$('hBatch').onchange = isiJabatanHapus;
 $('btnHapusBatch').onclick = async () => {
   const b = $('hBatch').value; $('salahHapus').textContent = ''; $('okHapus').textContent = '';
   if (!b) { $('salahHapus').textContent = 'Pilih batch dulu.'; return; }
   if ($('hKonfirmasi').value.trim() !== b) { $('salahHapus').textContent = 'Ketik ulang nama batch persis sama untuk konfirmasi.'; return; }
-  if (!confirm('Hapus SEMUA data batch "' + b + '"? Tindakan ini tidak bisa dibatalkan.')) return;
-  const j = await api('adm_hapusBatch', { batch: b });
+  const jb = $('hJabatan').value;
+  if (!confirm('Hapus data batch "' + b + '" untuk ' + (jb ? 'jabatan ' + jb + ' saja' : 'SEMUA jabatan') + '? Tindakan ini tidak bisa dibatalkan.')) return;
+  const j = await api('adm_hapusBatch', { batch: b, jabatan: jb });
   if (!j.ok) { $('salahHapus').textContent = j.pesan; return; }
   const h = j.hasil;
   $('okHapus').textContent = `Terhapus: ${h.sesi} sesi, ${h.peserta} peserta, ${h.jawaban} jawaban, ${h.anonim} jawaban anonim.`;
