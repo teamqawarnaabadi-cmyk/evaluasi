@@ -1225,7 +1225,9 @@ function hitungAnalisis(p) {
     const teks = h => h.split(';').map(x => (s.pilihan.find(o => o.h === x) || {}).t || x).join(', ');
     if (!s.dinilai && s.jenis !== 'Likert') return { s, i, anulir: true, salah: 0, n: 0, persen: null, kunciTeks: 'Dianulir (tidak dinilai)', salahTerbanyak: '', salahTerbanyakN: 0 };
     if (!s.dinilai) {
-      const hit = {}; huruf.forEach(v => { if (v) hit[v] = (hit[v] || 0) + 1; });
+      // Jawaban Likert tersimpan sebagai TEKS pilihan (mis. "Sangat Yakin / Paham") → ubah ke huruf pilihannya
+      const keHuruf = v => { const t = v.trim(); return (s.pilihan.find(o => o.t === t || o.t.toLowerCase() === t.toLowerCase()) || {}).h || t; };
+      const hit = {}; huruf.forEach(v => { if (v) { const h = keHuruf(v); hit[h] = (hit[h] || 0) + 1; } });
       return { s, i, likert: true, hit, n: huruf.filter(Boolean).length };
     }
     // hanya jawaban yang tercatat penilaiannya (Ya / Sebagian / Tidak) yang dihitung
