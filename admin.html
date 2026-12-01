@@ -405,7 +405,7 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div>
           <h2 style="margin:0">Panduan Penggunaan</h2>
-          <div class="kecil">Website Evaluasi Karyawan · diperbarui 1 Desember 2026</div>
+          <div class="kecil">Website Evaluasi Karyawan · diperbarui 1 Desember 2026 (jawaban anonim)</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="pdCari" placeholder="Cari di panduan… (mis. kunci, CAR, waktu habis)" style="min-width:280px">
@@ -601,6 +601,17 @@
     </table>
     <p><b>Unduh Laporan</b> ke Excel, PowerPoint, atau Word (semua atau sebagian bagian).</p>
     <p class="kecil">Peringatan kuning "peserta tidak punya data jawaban lengkap" hanya muncul bila <b>baris jawaban hilang</b> dari Sheets. Soal yang sekadar tidak dijawab tidak memunculkan peringatan.</p>
+    <h4>Membaca Jawaban Anonim (tab Temuan &amp; Rekomendasi)</h4>
+    <p>Kotak <b>Bahan bacaan: jawaban anonim</b> ada di bawah tabel Temuan &amp; Rekomendasi, khusus admin. Jawaban baru tampil bila minimal 5 responden; hilangkan centang <b>Tampilkan hanya bila minimal 5 jawaban</b> untuk melihat jumlah yang lebih sedikit (mis. saat uji coba).</p>
+    <ul>
+      <li><b>Tidak ada kendala / sudah sesuai</b>: jawaban seperti "tidak ada", "belum pernah", "sudah dijalankan sesuai SOP" dipisah ke kotak hijau yang bisa dibuka. Jawaban yang memuat kata seperti <i>tapi, namun, terkadang, jarang, belum, kurang, telat, lupa</i> tetap masuk daftar <b>perlu dibaca</b>. Pemisahan memakai daftar kata (bukan AI), jadi buka kotak hijau sesekali untuk memastikan.</li>
+      <li><b>Kata yang sering muncul</b>: tombol kata (mis. <i>nota 60, kredit 54</i>) diurutkan dari terbanyak. Klik untuk menampilkan hanya jawaban yang memuat kata itu; klik lagi untuk membatalkan.</li>
+      <li><b>Daftar jawaban</b> diurutkan dari responden terbanyak, bernomor <b>#</b>, dengan area. "2 orang" atau lebih berarti penulisannya sama persis (beda huruf besar/kecil atau tanda baca saja); jawaban dengan maksud sama tetapi kata berbeda tetap terpisah.</li>
+      <li><b>Salin untuk AI</b> (per pertanyaan) dan <b>Salin Semua untuk AI</b>: menyalin perintah yang sudah jadi beserta jawaban bernomor. Tempel ke Claude atau AI lain; AI diminta mengelompokkan per tema dan menyebut nomor jawaban, sehingga hasilnya mudah dicocokkan.</li>
+      <li><b>Unduh Excel Jawaban Anonim</b>: lembar Petunjuk, Rekap Pilihan (Ya/Tidak &amp; Checklist per area), satu lembar per pertanyaan dengan kolom <b>Kelompok (isi sendiri)</b> dan filter, serta lembar Semua Jawaban.</li>
+      <li>Nomor <b>#</b> sama di panel, Excel, dan teks AI. Nomor yang sama = responden yang sama di semua pertanyaan.</li>
+    </ul>
+    <p class="kecil">Saringan Area / Area Manager di atas laporan juga berlaku untuk jawaban anonim, teks AI, dan Excel.</p>
   </div>
 
   <div class="kartu pdBag" id="pd-a-car"><h3>CAR (Corrective Action Request)</h3>
@@ -710,6 +721,8 @@
     <p><b>Peserta memakai kode area lain?</b><br>Tidak perlu diubah. Hasil tetap masuk laporan area tokonya (tanda "Nyasar" hanya informasi).</p>
     <p><b>Peserta ingin mengulang karena kendala teknis?</b><br>Admin menekan <b>Izinkan Ulang</b> di Kelola sesi; peserta masuk lagi dengan kode dan NIP yang sama.</p>
     <p><b>Kuota sesi penuh padahal ada peserta lain?</b><br>Naikkan kuota di Kelola sesi.</p>
+    <p><b>Bagaimana membaca jawaban anonim yang banyak dengan cepat?</b><br>Di tab Temuan &amp; Rekomendasi: baca daftar "perlu dibaca" (jawaban "tidak ada kendala" sudah dipisah), gunakan tombol kata yang sering muncul, atau tekan <b>Salin untuk AI</b> lalu cocokkan nomor # yang disebut AI. Bisa juga <b>Unduh Excel Jawaban Anonim</b> dan isi kolom Kelompok.</p>
+    <p><b>Jawaban anonim tidak tampil?</b><br>Responden kurang dari 5. Hilangkan centang "Tampilkan hanya bila minimal 5 jawaban".</p>
     <p><b>Apakah jawaban anonim bisa ditelusuri?</b><br>Tidak. Disimpan di file terpisah tanpa nama, NIP, kode toko, atau jam, dan urutannya diacak.</p>
   </div>
   <div class="kartu pdBag" id="pd-t-soal"><h3>Seputar Soal &amp; Nilai</h3>
@@ -1181,6 +1194,7 @@ $('btnTampil').onclick = async () => {
   const j = await api('adm_laporan', { jabatan: $('lJabatan').value, batch: $('lBatch').value });
   if (!j.ok) { alert(j.pesan); return; }
   LAP = j; LAP.jabatan = $('lJabatan').value; LAP.batch = $('lBatch').value;
+  (LAP.anonim || []).forEach((r, i) => { r.no = i + 1; });   // nomor responden anonim tetap (dipakai di panel, Excel, teks AI)
   isiFilterWilayah();
   $('isiLap').style.display = 'block'; $('btnUnduhLap').disabled = false;
   LAP.peserta.forEach(x => { x.sk = x.sk === 'Trainee' ? 'Trainee' : 'Reguler'; });
@@ -1415,14 +1429,159 @@ function pecahChecklist(v) {
 function hitungSuara(n) {
   return LAP.soalAnonim.map(s => {
     const jw = n.map(r => r.j[s.id]).filter(v => v != null && String(v).trim() !== '');
-    if (s.jenis === 'Ya/Tidak') { const ya = jw.filter(v => String(v).trim().toLowerCase() === 'ya').length; return { s, jenis: 'yt', ya, tidak: jw.length - ya, n: jw.length }; }
+    if (s.jenis === 'Ya/Tidak') {
+      const areaYa = {}, areaTidak = {};
+      n.forEach(r => { const v = String(r.j[s.id] == null ? '' : r.j[s.id]).trim().toLowerCase(); if (!v) return; const t = v === 'ya' ? areaYa : areaTidak; t[r.area || '-'] = (t[r.area || '-'] || 0) + 1; });
+      const ya = jw.filter(v => String(v).trim().toLowerCase() === 'ya').length; return { s, jenis: 'yt', ya, tidak: jw.length - ya, n: jw.length, areaYa, areaTidak };
+    }
     if (s.jenis.startsWith('Checklist') || s.jenis === 'Pilihan Ganda') {
       const hit = {}, lain = [];
       jw.forEach(v => { const p = pecahChecklist(v); p.utama.forEach(o => { if (s.pilihan.includes(o)) hit[o] = (hit[o] || 0) + 1; else lain.push(o); }); if (p.lain) lain.push(p.lain); });
       return { s, jenis: 'cl', hit: Object.entries(hit).sort((a, b) => b[1] - a[1]), lain, n: jw.length };
     }
-    return { s, jenis: 'ur', isi: n.filter(r => r.j[s.id]).map(r => ({ t: r.j[s.id], area: r.area })), n: jw.length };
+    const isi = n.filter(r => String(r.j[s.id] == null ? '' : r.j[s.id]).trim()).map(r => ({ t: String(r.j[s.id]).trim(), area: r.area || '-', am: r.am || '', no: r.no }));
+    isi.forEach(x => { x.kunci = normalJawaban(x.t); x.kosong = jawabanKosong(x.kunci); });
+    return { s, jenis: 'ur', isi, n: jw.length, nKosong: isi.filter(x => x.kosong).length };
   });
+}
+/* ---- Bahan bacaan anonim: pisahkan "tidak ada kendala", gabung penulisan sama, kata kunci, salin untuk AI, Excel ---- */
+let SUARA_DATA = {}, SUARA_F = null;
+const SUARA_KATA = {};   // soal → kata dasar yang sedang dipilih
+const KATA_PENGISI = ['sih', 'kok', 'kak', 'deh', 'dong', 'nih', 'tuh', 'kah', 'lah', 'pun', 'yaa', 'ya'];
+const KOSONG_PERSIS = ['', 'tidak ada', 'tdk ada', 'gak ada', 'ga ada', 'nggak ada', 'ngga ada', 'enggak ada', 'belum ada', 'tidak', 'tdk', 'nihil', 'aman', 'aman aman', 'baik', 'cukup', 'oke', 'ok', 'bagus', 'normal', 'lancar', 'sesuai', 'n a', 'na', 'none', 'no'];
+const KOSONG_KATA = ['sudah', 'udah', 'sdh', 'sesuai', 'sop', 'prosedur', 'baik', 'aman', 'lancar', 'tidak', 'tdk', 'gak', 'ga', 'nggak', 'belum', 'ada', 'kendala', 'masalah', 'hambatan', 'berjalan', 'dengan', 'semua', 'semuanya', 'bagus', 'cukup', 'oke', 'ok', 'normal', 'selama', 'ini', 'sejauh', 'so', 'far', 'terkendali', 'kondusif', 'saja', 'aja', 'dan', 'sangat', 'cukup', 'yang', 'toko', 'kami'];
+const STOP_KATA = new Set(['yang', 'dan', 'di', 'ke', 'dari', 'untuk', 'dengan', 'pada', 'ini', 'itu', 'ada', 'tidak', 'tdk', 'belum', 'sudah', 'sdh', 'akan', 'juga', 'karena', 'karna', 'jika', 'kalau', 'kalo', 'saat', 'atau', 'agar', 'supaya', 'masih', 'sering', 'kadang', 'kadang', 'jarang', 'bisa', 'harus', 'perlu', 'lebih', 'kurang', 'sangat', 'saja', 'aja', 'lagi', 'oleh', 'dalam', 'para', 'kami', 'saya', 'kita', 'mereka', 'nya', 'sih', 'kok', 'ya', 'yg', 'dgn', 'utk', 'dll', 'dsb', 'tsb', 'hal', 'secara', 'semua', 'setiap', 'tiap', 'sama', 'baik', 'sesuai', 'toko', 'sop', 'prosedur', 'bagian', 'dilakukan', 'melakukan', 'dilaksanakan', 'pelaksanaan', 'dijalankan', 'menjalankan', 'jalankan', 'berjalan', 'jalan', 'aturan', 'ketentuan', 'seluruhnya', 'semuanya', 'benar', 'menurut', 'beberapa', 'contohnya', 'contoh', 'seperti', 'misalnya', 'yaitu', 'sehingga', 'karena', 'dikarenakan', 'administrasi', 'jabatan', 'peran', 'perusahaan', 'berlaku', 'tertulis', 'sudah', 'pernah', 'masih', 'terkadang', 'jadi', 'terjadi', 'membuat', 'buat', 'ketika', 'dimana', 'tersebut', 'biasanya', 'terutama', 'apabila', 'ketika', 'hanya', 'namun', 'tetapi', 'tapi', 'sehingga', 'maka', 'tersebut', 'adalah', 'bila', 'sebelum', 'sesudah', 'setelah', 'selalu', 'mungkin', 'cukup', 'banyak', 'sedikit', 'satu', 'dua', 'hari', 'waktu', 'orang', 'kasir']);
+function normalJawaban(t) {
+  return String(t || '').toLowerCase().replace(/[^a-z0-9À-ɏ\s]/g, ' ').split(/\s+/).filter(w => w && !KATA_PENGISI.includes(w)).join(' ');
+}
+const KATA_NEGATIF = ['tidak', 'tdk', 'gak', 'ga', 'nggak', 'ngga', 'enggak', 'belum', 'blm', 'belom', 'kurang', 'tapi', 'tetapi', 'tp', 'namun', 'kecuali', 'kadang', 'terkadang', 'kadangkala', 'sering', 'jarang', 'terlambat', 'telat', 'lupa', 'error', 'eror', 'rusak', 'sulit', 'susah', 'hanya', 'cuma', 'sebagian', 'terlewat', 'kendala', 'masalah', 'hambatan', 'harus', 'perlu', 'sebaiknya', 'seharusnya', 'saran', 'mohon', 'tolong', 'semoga', 'agar', 'supaya', 'lebih', 'tetap', 'padahal', 'malah', 'bahaya', 'kurangnya', 'minim', 'jauh', 'banyak', 'selisih', 'hilang', 'salah', 'keliru', 'bingung', 'kesulitan'];
+const KATA_POSITIF = ['sudah', 'udah', 'sdh', 'sesuai', 'dijalankan', 'jalankan', 'berjalan', 'dilakukan', 'lakukan', 'dilaksanakan', 'laksanakan', 'terlaksana', 'jelas', 'baik', 'lancar', 'aman', 'rutin', 'selalu', 'konsisten', 'tertib', 'seluruhnya'];
+const KATA_KONTRAS = ['tapi', 'tetapi', 'tp', 'namun', 'kecuali', 'hanya', 'cuma', 'kadang', 'terkadang', 'sering', 'jarang', 'terlambat', 'telat', 'lupa', 'kurang', 'error', 'rusak', 'terlewat', 'sebagian', 'padahal', 'malah', 'selisih', 'hilang', 'salah', 'kesulitan', 'sulit', 'susah'];
+// "Tidak ada kendala / sudah sesuai": jawaban yang tidak berisi masukan. Dibuat hati-hati: ada kata negatif/pertentangan → tetap dianggap berisi masukan.
+function jawabanKosong(k) {
+  if (KOSONG_PERSIS.includes(k)) return true;
+  const w = k.split(' ');
+  if (w.length <= 6 && w.every(x => KOSONG_KATA.includes(x)) && !(w.some(x => ['tidak', 'tdk', 'gak', 'ga', 'nggak', 'belum'].includes(x)) && !w.includes('ada'))) return true;
+  if (w.length > 30) return false;
+  // "tidak ada …", "belum pernah …" tanpa kata pertentangan sesudahnya
+  const k2 = k.replace(/^(untuk |sampai |hingga )?(saat ini|sementara ini|sejauh ini|selama ini|sampai sekarang|sampai saat ini|untuk sekarang|sekarang|sementara|menurut saya) /, '');
+  if (/^(tidak|tdk|gak|ga|nggak|ngga|enggak|belum|blm|belom) (ada|pernah|perna|menemukan|ketemu|ditemukan)\b/.test(k2)) return !k2.split(' ').slice(2).some(x => KATA_KONTRAS.includes(x));
+  // kalimat positif ("sudah dijalankan sesuai SOP") tanpa kata negatif/pertentangan/saran
+  return w.some(x => KATA_POSITIF.includes(x)) && !w.some(x => KATA_NEGATIF.includes(x));
+}
+function kataDasar(w) {
+  let d = w;
+  if (d.length > 6 && /(nya|kan)$/.test(d)) d = d.slice(0, -3);
+  if (d.length > 5 && /an$/.test(d)) d = d.slice(0, -2);
+  const awal = d.match(/^(di|ter|ber|me|mem|men|meng|pe|pem|pen|peng|ke|se)/);
+  if (awal && d.length - awal[0].length >= 4) d = d.slice(awal[0].length);
+  return d;
+}
+const kataJawaban = t => [...new Set(normalJawaban(t).split(' ').filter(w => w.length >= 3 && !STOP_KATA.has(w) && !/^\d+$/.test(w)))];
+function teksArea(obj) { return Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([a, c]) => a + ' ' + c).join(' · '); }
+function kelompokJawaban(isi) {
+  const g = {};
+  isi.forEach(x => { const k = x.kunci || x.t.toLowerCase(); (g[k] = g[k] || { t: x.t, no: [], area: {}, isi: [] }); g[k].no.push(x.no); g[k].area[x.area] = (g[k].area[x.area] || 0) + 1; g[k].isi.push(x); });
+  return Object.values(g).sort((a, b) => b.no.length - a.no.length || a.no[0] - b.no[0]);
+}
+function hitungKata(isi) {
+  const hit = {}, bentuk = {};
+  isi.forEach(x => kataJawaban(x.t).forEach(w => { const d = kataDasar(w); (hit[d] = hit[d] || new Set()).add(x.no); bentuk[d] = bentuk[d] || {}; bentuk[d][w] = (bentuk[d][w] || 0) + 1; }));
+  let daftar = Object.keys(hit).map(d => ({ d, n: hit[d].size, label: Object.entries(bentuk[d]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => e[0]).join(' / ') }))
+    .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
+  const dua = daftar.filter(x => x.n >= 2);
+  return (dua.length >= 4 ? dua : daftar).slice(0, 14);
+}
+function badanUraian(k) {
+  const h = SUARA_DATA[k], isi = h.isi.filter(x => !x.kosong), kosong = h.isi.filter(x => x.kosong), pilih = SUARA_KATA[h.s.id] || '';
+  const kata = hitungKata(isi);
+  const tampil = pilih ? isi.filter(x => kataJawaban(x.t).some(w => kataDasar(w) === pilih)) : isi;
+  const grup = kelompokJawaban(tampil), grupKosong = kelompokJawaban(kosong);
+  const chip = (x, on) => `<button class="kecil" style="border-radius:14px;padding:3px 10px;${on ? 'background:var(--biru);color:#fff;border-color:var(--biru)' : ''}" onclick="pilihKataSuara(${k}, '${x.d}')">${esc(x.label)} <b>${x.n}</b></button>`;
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:6px 0 8px">
+      <span style="background:#fff6e5;color:#8a5a00;padding:3px 10px;border-radius:10px">Berisi masukan: ${isi.length} jawaban</span>
+      <span style="background:#eef7f0;color:#1e6b3c;padding:3px 10px;border-radius:10px">Tidak ada kendala / sudah sesuai: ${kosong.length} jawaban</span></div>
+    ${kata.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span class="kecil">Kata yang sering muncul (klik untuk menyaring):</span>${kata.map(x => chip(x, x.d === pilih)).join('')}${pilih ? `<a href="#" class="kecil" onclick="pilihKataSuara(${k}, '');return false">Tampilkan semua</a>` : ''}</div>` : ''}
+    ${pilih ? `<div class="kecil" style="margin-bottom:6px">Menampilkan ${tampil.length} jawaban yang memuat kata terpilih.</div>` : ''}
+    ${grup.length ? `<div class="geser" style="max-height:520px;overflow:auto"><table class="kecilTabel"><tr><th style="width:110px">No</th><th>Jawaban <span style="font-weight:400">· urut dari responden terbanyak</span></th><th style="width:80px">Jumlah</th><th style="width:220px">Area</th></tr>
+      ${grup.map(g => `<tr><td class="kecil">${g.no.map(n => '#' + n).join(', ')}</td><td style="white-space:normal">${esc(g.t)}</td><td>${g.no.length > 1 ? `<span style="background:#e8f0f8;color:var(--biru);padding:2px 8px;border-radius:10px;white-space:nowrap">${g.no.length} orang</span>` : '1'}</td><td class="kecil" style="white-space:normal">${esc(teksArea(g.area))}</td></tr>`).join('')}</table></div>
+      ${grup.some(g => g.no.length > 1) ? '<div class="kecil" style="margin-top:4px">"2 orang" atau lebih = jawaban dengan penulisan sama (beda huruf besar/kecil, tanda baca, atau spasi saja). Jawaban yang maksudnya sama tetapi kata-katanya beda tetap terpisah; gunakan kata kunci atau Salin untuk AI.</div>' : ''}`
+      : '<div class="kecil">Tidak ada jawaban berisi masukan' + (pilih ? ' dengan kata ini' : '') + '.</div>'}
+    ${kosong.length ? `<details style="border:1px solid #e3efe6;border-radius:8px;background:#f7fbf8;margin-top:10px"><summary style="padding:8px 12px;cursor:pointer;color:#1e6b3c"><b>Tidak ada kendala / sudah sesuai (${kosong.length} jawaban)</b> <span class="kecil">urut dari terbanyak · klik untuk membuka</span></summary>
+      <div style="padding:0 12px 10px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${grupKosong.filter(g => g.t.split(/\s+/).length <= 6).map(g => `<span title="${esc(g.no.map(n => '#' + n).join(', '))}" style="background:#fff;border:1px solid #d9e8dd;padding:3px 9px;border-radius:8px;font-size:13px">${esc(g.t)} <b>${g.no.length}</b></span>`).join('')}</div>
+        ${grupKosong.some(g => g.t.split(/\s+/).length > 6) ? `<div class="kecil" style="margin:8px 0 4px">Kalimat lebih panjang yang isinya menyatakan sudah sesuai (periksa sekilas):</div>
+        <div style="max-height:260px;overflow:auto;background:#fff;border:1px solid #d9e8dd;border-radius:8px">${grupKosong.filter(g => g.t.split(/\s+/).length > 6).map(g => `<div style="padding:6px 10px;border-bottom:1px solid #eef3ef;font-size:13px"><span class="kecil">${g.no.map(n => '#' + n).join(', ')}</span> ${esc(g.t)} <span class="kecil">· ${esc(teksArea(g.area))}</span></div>`).join('')}</div>` : ''}
+      </div></details>` : ''}`;
+}
+function pilihKataSuara(k, d) {
+  const id = SUARA_DATA[k].s.id;
+  SUARA_KATA[id] = SUARA_KATA[id] === d ? '' : d;
+  $('urS' + k).innerHTML = badanUraian(k);
+}
+function salinTeks(teks, pesan) {
+  const ok = () => alert(pesan);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(ok, () => cadang());
+  else cadang();
+  function cadang() { const t = document.createElement('textarea'); t.value = teks; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { alert('Gagal menyalin.'); } t.remove(); }
+}
+function teksAIUraian(h, nomorSoal) {
+  const isi = h.isi.filter(x => !x.kosong).slice().sort((a, b) => a.no - b.no);
+  return `Pertanyaan ${nomorSoal}: ${h.s.teks}\n` + (isi.length ? isi.map(x => `#${x.no} [${x.area}] ${x.t.replace(/\s+/g, ' ')}`).join('\n') : '(tidak ada jawaban berisi masukan)') +
+    `\n(Tidak ada kendala: ${h.nKosong} jawaban, tidak dicantumkan)`;
+}
+function salinUntukAI(k) {
+  const f = SUARA_F, semua = hitungSuara(f.n);
+  const pembuka = `Kelompokkan jawaban anonim di bawah ini menjadi tema temuan.
+Aturan:
+1. Satu tema = satu masalah yang sama. Tulis judul tema singkat (maks. 6 kata).
+2. Untuk setiap tema sebutkan: jumlah responden, area, dan NOMOR jawaban (#) yang masuk tema itu.
+3. Urutkan dari jumlah responden terbanyak. Jangan menambah informasi yang tidak ada di jawaban.
+4. Jawaban "tidak ada kendala" sudah dipisahkan; abaikan.
+5. Di akhir, buat 3-5 rekomendasi singkat beserta tema yang didukungnya.
+6. Nomor # menunjukkan responden yang sama di semua pertanyaan.
+
+Jabatan: ${LAP.jabatan} · Batch: ${LAP.batch} · Area: ${f.a || 'Semua area'}${f.m ? ' · Area Manager: ' + f.m : ''} · Responden: ${f.n.length}\n\n`;
+  let isi;
+  if (k >= 0) isi = teksAIUraian(semua[k], k + 1);
+  else isi = semua.map((h, i) => {
+    if (h.jenis === 'ur') return teksAIUraian(h, i + 1);
+    if (h.jenis === 'yt') return `Pertanyaan ${i + 1}: ${h.s.teks}\nYa: ${h.ya} (${teksArea(h.areaYa) || '-'}) · Tidak: ${h.tidak} (${teksArea(h.areaTidak) || '-'})`;
+    return `Pertanyaan ${i + 1}: ${h.s.teks}\n` + h.hit.map(([o, c]) => `- ${o}: ${c} responden`).join('\n') + (h.lain.length ? '\nLainnya:\n' + h.lain.map(t => '- ' + t).join('\n') : '');
+  }).join('\n\n');
+  salinTeks(pembuka + isi, 'Teks untuk AI sudah disalin. Tempel (Ctrl+V) ke Claude atau AI lain.');
+}
+async function unduhExcelAnonim() {
+  if (!await siapPustaka('XLSX')) return;
+  const f = SUARA_F, semua = hitungSuara(f.n), wb = XLSX.utils.book_new();
+  const lingkup = `${LAP.jabatan} · ${LAP.batch} · ${f.a || 'Semua area'}${f.m ? ' · ' + f.m : ''}`;
+  const tambah = (nama, data, lebar, filterBaris) => {
+    const ws = XLSX.utils.aoa_to_sheet(data); ws['!cols'] = lebar.map(w => ({ wch: w }));
+    if (filterBaris != null && data.length > filterBaris + 1) ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: filterBaris, c: 0 }, e: { r: data.length - 1, c: lebar.length - 1 } }) };
+    XLSX.utils.book_append_sheet(wb, ws, nama.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31));
+  };
+  tambah('Petunjuk', [['Jawaban Anonim', lingkup], ['Responden', f.n.length], [],
+    ['Isi', 'Satu lembar per pertanyaan isian. Jawaban berisi masukan di atas, diurutkan dari penulisan yang paling banyak sama; jawaban "tidak ada kendala" di bawah.'],
+    ['Kolom Kelompok', 'Kosong, untuk Anda isi sendiri (mis. "Setoran telat"). Lalu gunakan Filter atau Pivot untuk menghitung responden per kelompok dan area.'],
+    ['Nomor (#)', 'Sama dengan nomor di panel dan teks Salin untuk AI. Nomor yang sama = responden yang sama di semua pertanyaan.']], [16, 110]);
+  const rekap = [['Pertanyaan', 'Jawaban / Pilihan', 'Jumlah', '% Responden', 'Per Area']];
+  semua.forEach((h, i) => {
+    if (h.jenis === 'yt') [['Ya', h.ya, h.areaYa], ['Tidak', h.tidak, h.areaTidak]].sort((a, b) => b[1] - a[1]).forEach(([lb, c, ar]) => rekap.push([`${i + 1}. ${h.s.teks}`, lb, c, +pct(c, h.n).toFixed(1), teksArea(ar)]));
+    if (h.jenis === 'cl') { h.hit.forEach(([o, c]) => rekap.push([`${i + 1}. ${h.s.teks}`, o, c, +pct(c, h.n).toFixed(1), ''])); h.lain.forEach(t => rekap.push([`${i + 1}. ${h.s.teks}`, 'Lainnya: ' + t, 1, '', ''])); }
+  });
+  if (rekap.length > 1) tambah('Rekap Pilihan', rekap, [60, 50, 9, 12, 50], 0);
+  const semuaBaris = [['Pertanyaan', 'No', 'Area', 'Area Manager', 'Jawaban', 'Tidak Ada Kendala']];
+  semua.forEach((h, i) => {
+    if (h.jenis !== 'ur') return;
+    const baris = [];
+    kelompokJawaban(h.isi.filter(x => !x.kosong)).concat(kelompokJawaban(h.isi.filter(x => x.kosong)))
+      .forEach(g => g.isi.forEach(x => baris.push(['#' + x.no, x.area, x.am, x.t, x.kosong ? 'Ya' : '', g.no.length > 1 ? g.no.length : '', ''])));
+    tambah(`P${i + 1} ` + h.s.teks, [[`${i + 1}. ${h.s.teks}`], [`${h.n} jawaban · ${h.isi.length - h.nKosong} berisi masukan · ${h.nKosong} tidak ada kendala`],
+      ['No', 'Area', 'Area Manager', 'Jawaban', 'Tidak Ada Kendala', 'Penulisan Sama (orang)', 'Kelompok (isi sendiri)']].concat(baris), [8, 16, 24, 80, 10, 12, 26], 2);
+    h.isi.slice().sort((a, b) => a.no - b.no).forEach(x => semuaBaris.push([`${i + 1}. ${h.s.teks}`, '#' + x.no, x.area, x.am, x.t, x.kosong ? 'Ya' : '']));
+  });
+  tambah('Semua Jawaban', semuaBaris, [50, 8, 16, 24, 80, 10], 0);
+  XLSX.writeFile(wb, `Jawaban Anonim - ${LAP.jabatan} - ${LAP.batch}${f.a ? ' - ' + f.a : ''}.xlsx`.replace(/[\\/?*:|"<>]/g, ' '));
 }
 let TEMUAN_EDIT = null;   // { kunci, temuan:[], rekomendasi:[] } yang sedang diedit admin
 const urutResp = arr => arr.slice().sort((a, b) => (Number(b.resp) || 0) - (Number(a.resp) || 0));
@@ -1468,18 +1627,22 @@ function gambarSuara(f) {
     const batasOn = !$('cekMin5') || $('cekMin5').checked;
     let isi;
     if (batasOn && f.n.length < 5) isi = `<div class="kecil">Jawaban untuk pilihan ini baru ${f.n.length}. Ditampilkan bila minimal 5 jawaban, agar penulisnya tidak mudah ditebak.</div>`;
-    else isi = hitungSuara(f.n).map((h, k) => {
+    else { SUARA_F = f; SUARA_DATA = {}; isi = hitungSuara(f.n).map((h, k) => {
       let badan = '';
-      if (h.jenis === 'yt') badan = `<table class="kecilTabel" id="tbS${k}"><tr><th>Jawaban</th><th>Jumlah</th><th>%</th></tr><tr><td>Ya</td><td>${h.ya}</td><td>${fmt(pct(h.ya, h.n))}%</td></tr><tr><td>Tidak</td><td>${h.tidak}</td><td>${fmt(pct(h.tidak, h.n))}%</td></tr></table>`;
+      if (h.jenis === 'yt') badan = `<table class="kecilTabel" id="tbS${k}"><tr><th>Jawaban</th><th>Jumlah</th><th>%</th><th>Per Area</th></tr>${[['Ya', h.ya, h.areaYa], ['Tidak', h.tidak, h.areaTidak]].sort((a, b) => b[1] - a[1]).map(([lb, c, ar]) => `<tr><td>${lb}</td><td>${c}</td><td>${fmt(pct(c, h.n))}%</td><td class="kecil" style="white-space:normal">${esc(teksArea(ar))}</td></tr>`).join('')}</table>`;
       else if (h.jenis === 'cl') badan = `<table class="kecilTabel" id="tbS${k}"><tr><th>Pilihan</th><th>Jumlah</th><th>% Responden</th><th style="width:30%"></th></tr>
           ${h.hit.map(([o, c]) => `<tr><td style="white-space:normal">${esc(o)}</td><td>${c}</td><td>${fmt(pct(c, h.n))}%</td><td><div class="batang" style="width:${pct(c, h.n)}%"></div></td></tr>`).join('')}</table>
           ${h.lain.length ? `<h3>Lainnya (${h.lain.length})</h3><div class="uraian">${h.lain.map(t => `<div>${esc(t)}</div>`).join('')}</div>` : ''}`;
-      else badan = `<div class="uraian" id="tbS${k}">${h.isi.map(x => `<div>${esc(x.t)} <span class="kecil">· ${esc(x.area)}</span></div>`).join('')}</div>`;
-      return `<div class="panel"><div class="kepalaKartu"><b>${k + 1}. ${esc(h.s.teks)}</b><span class="kecil">${h.n} jawaban</span>${h.jenis !== 'ur' ? tombolSalin('tbS' + k) : ''}</div>${badan}</div>`;
-    }).join('');
+      else { SUARA_DATA[k] = h; badan = `<div id="urS${k}">${badanUraian(k)}</div>`; }
+      const info = h.jenis === 'ur' ? `${h.n} jawaban · ${h.isi.length - h.nKosong} perlu dibaca` : `${h.n} jawaban`;
+      return `<div class="panel"><div class="kepalaKartu"><b>${k + 1}. ${esc(h.s.teks)}</b><span style="display:flex;gap:8px;align-items:center"><span class="kecil">${info}</span>${h.jenis !== 'ur' ? tombolSalin('tbS' + k) : `<button class="kecil" onclick="salinUntukAI(${k})">Salin untuk AI</button>`}</span></div>${badan}</div>`;
+    }).join(''); }
     bacaan = `<div class="kartu"><div class="kepalaKartu"><div><h3 style="margin:0">Bahan bacaan: jawaban anonim (${f.n.length} responden)</h3>
         <div class="kecil">Khusus admin, tidak terlihat oleh pemantau. Saringan per Area Manager memakai Area Manager toko responden.</div></div>
-        <label class="kecil"><input type="checkbox" id="cekMin5" ${batasOn ? 'checked' : ''}> Tampilkan hanya bila minimal 5 jawaban</label></div>${isi}</div>`;
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${batasOn && f.n.length < 5 ? '' : '<button class="kecil" onclick="salinUntukAI(-1)">Salin Semua untuk AI</button><button class="kecil" style="border-color:var(--hijau,#1e6b3c);color:var(--hijau,#1e6b3c)" onclick="unduhExcelAnonim()">Unduh Excel Jawaban Anonim</button>'}</div>
+          <label class="kecil"><input type="checkbox" id="cekMin5" ${batasOn ? 'checked' : ''}> Tampilkan hanya bila minimal 5 jawaban</label></div></div>
+        ${batasOn && f.n.length < 5 ? '' : '<div class="kecil" style="margin:-4px 0 6px">Jawaban &quot;tidak ada kendala&quot; dipisah; sisanya diurutkan dari responden terbanyak. Nomor (#) sama dengan di Excel dan teks untuk AI.</div>'}${isi}</div>`;
   }
   $('tSuara').innerHTML = `<div class="kartu">
       <div class="kepalaKartu"><div><h3 style="margin:0">Temuan & Rekomendasi · ${lingkup}</h3>
