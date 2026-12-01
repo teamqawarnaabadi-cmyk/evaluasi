@@ -799,13 +799,16 @@ const pct = (a, b) => b ? a / b * 100 : 0;
 const unik = arr => [...new Set(arr.filter(x => x !== '' && x != null))].sort();
 
 async function siapkanLaporan() {
-  if (LAPF) return;
+  // Selalu ambil ulang daftar batch, agar sesi yang baru dibuat langsung muncul (pilihan yang sedang dipilih tetap dipertahankan)
   const j = await api('adm_dataLaporan', {}, { diam: true });
   if (!j.ok) { if (!j.keluar) alert(j.pesan); return; }
+  const pjab = $('lJabatan').value, pbatch = $('lBatch').value;
   LAPF = j;
   const jab = Object.keys(j.batch).sort();
   $('lJabatan').innerHTML = jab.length ? jab.map(x => `<option>${esc(x)}</option>`).join('') : '<option value="">Belum Ada Sesi</option>';
+  if (pjab && jab.includes(pjab)) $('lJabatan').value = pjab;
   isiBatchLap();
+  if (pbatch && [...$('lBatch').options].some(o => o.value === pbatch)) $('lBatch').value = pbatch;
   $('infoLap').textContent = j.areaBoleh ? 'Akses area: ' + j.areaBoleh.join(', ') : '';
 }
 function isiBatchLap() {
