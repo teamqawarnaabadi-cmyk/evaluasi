@@ -163,6 +163,26 @@
   .tvBawah { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px; }
   .tvBt { font-size:15px; padding:9px 16px; border-radius:10px; border:1px solid #3a5577; background:#16283f; color:#fff; width:auto; } .tvBt.utamaTv { background:#2f6fb5; border-color:#2f6fb5; }
   @media (max-width:800px) { .tvKotak { grid-template-columns:repeat(2,1fr) !important; } .tv { padding:16px; } }
+  /* ---- Panduan ---- */
+  .pdTata { display:grid; grid-template-columns:230px 1fr; gap:14px; align-items:start; }
+  .pdDaftar { position:sticky; top:10px; max-height:calc(100vh - 20px); overflow:auto; padding:14px; }
+  .pdDaftar a { display:block; padding:5px 8px; border-radius:6px; color:var(--teks,#1f2937); text-decoration:none; font-size:13.5px; }
+  .pdDaftar a:hover { background:#eef3f8; }
+  .pdBag h3 { margin:0 0 10px; } .pdBag h4 { margin:16px 0 6px; font-size:14.5px; }
+  .pdBag p, .pdBag li { line-height:1.6; } .pdBag ol, .pdBag ul { padding-left:22px; margin:6px 0; }
+  .pdTabel { width:100%; border-collapse:collapse; margin:8px 0; font-size:14px; }
+  .pdTabel th, .pdTabel td { border:1px solid var(--garis); padding:7px 9px; text-align:left; vertical-align:top; }
+  .pdTabel th { background:#f3f6f9; }
+  .pdKotak { background:#eef5fb; border-left:4px solid var(--biru); padding:9px 12px; border-radius:6px; margin:10px 0; font-size:14px; }
+  .pdKotak.pdAwas { background:#fff6e5; border-left-color:#d48806; }
+  .pdTabNav button.aktif { background:var(--biru); color:#fff; }
+  .pdBag code { background:#f1f3f5; padding:1px 5px; border-radius:4px; }
+  @media (max-width:800px) { .pdTata { grid-template-columns:1fr; } .pdDaftar { position:static; max-height:none; } }
+  @media print {
+    body.cetakPanduan .atas, body.cetakPanduan .pdAtas, body.cetakPanduan .pdDaftar, body.cetakPanduan #carPengingat { display:none !important; }
+    body.cetakPanduan .halaman:not(#hPanduan) { display:none !important; }
+    body.cetakPanduan .pdTata { display:block; } body.cetakPanduan .kartu { break-inside:avoid; border:none; padding:6px 0; }
+  }
 </style>
 </head>
 <body>
@@ -193,6 +213,7 @@
       <button data-h="hLaporan">Laporan</button>
       <button data-h="hCar">CAR</button>
       <button data-h="hPeriksa">Periksa Data</button>
+      <button data-h="hPanduan">📖 Panduan</button>
       <button id="btnKeluar" class="bahaya">Keluar</button>
     </div>
   </div>
@@ -378,6 +399,343 @@
   </section>
 
   <!-- CAR -->
+  <!-- PANDUAN PENGGUNAAN -->
+  <section class="halaman" id="hPanduan">
+    <div class="kartu pdAtas">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0">📖 Panduan Penggunaan</h2>
+          <div class="kecil">Website Evaluasi Karyawan · diperbarui 1 Desember 2026</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="search" id="pdCari" placeholder="Cari di panduan… (mis. kunci, CAR, waktu habis)" style="min-width:280px">
+          <button id="pdCetak" title="Cetak atau simpan sebagai PDF">🖨 Cetak / PDF</button>
+        </div>
+      </div>
+      <div class="nav pdTabNav" style="margin-top:12px">
+        <button data-pd="karyawan">👤 Karyawan (Peserta)</button>
+        <button data-pd="admin" data-admin="1">🛠 Admin (Tim QA)</button>
+        <button data-pd="pemantau">🧭 Pemantau (Area Manager)</button>
+        <button data-pd="tanya">❓ Tanya Jawab &amp; Masalah</button>
+      </div>
+      <div class="kecil" id="pdInfoCari" style="margin-top:8px;display:none"></div>
+    </div>
+
+    <div class="pdTata">
+      <nav class="kartu pdDaftar"><div class="kecil" style="font-weight:600;margin-bottom:6px">DAFTAR ISI</div><div id="pdDaftarIsi"></div></nav>
+      <div class="pdBody">
+
+<!-- ================= KARYAWAN ================= -->
+<div class="pdTab" data-tab="karyawan">
+  <div class="kartu pdBag" id="pd-k-pengantar"><h3>Sekilas</h3>
+    <p>Karyawan (Kasir, Shopkeeper, SM, ASM) mengerjakan evaluasi pemahaman SOP lewat HP, <b>tanpa akun</b>. Cukup alamat website dan <b>kode akses</b> dari pengawas/QA.</p>
+    <p>Alamat peserta: <b>https://teamqawarnaabadi-cmyk.github.io/evaluasi/</b> (disarankan memakai Chrome).</p>
+    <div class="pdKotak">Bagian ini bisa Anda bacakan atau bagikan ke karyawan sebelum evaluasi dimulai.</div>
+  </div>
+
+  <div class="kartu pdBag" id="pd-k-langkah"><h3>Langkah Mengerjakan</h3>
+    <ol>
+      <li><b>Buka alamat website</b> di HP.</li>
+      <li><b>Masukkan kode akses.</b> Kasir &amp; Shopkeeper: kode berbeda per area, pakai kode area sendiri. SM &amp; ASM: satu kode untuk semua area di jadwal itu.</li>
+      <li><b>Isi identitas</b>: NIP, nama, kode toko, dan status (<b>Reguler</b> atau <b>Trainee</b>; Trainee mengisi tanggal masuk).</li>
+      <li><b>Periksa data</b>, lalu tekan <b>Mulai</b>. Waktu mulai dihitung oleh server setelah soal tampil.</li>
+      <li><b>Kerjakan soal.</b> Setiap jawaban langsung tersimpan di HP (muncul tulisan ✓ Tersimpan). Gunakan <b>Sebelumnya / Berikutnya</b> atau <b>Lihat semua nomor soal</b> untuk melompat.</li>
+      <li>Tekan <b>Kirim</b> sebelum waktu habis. Sebelum terkirim, muncul layar <b>Periksa sebelum kirim</b>.</li>
+      <li><b>Kasir &amp; Shopkeeper</b> lalu mengisi <b>Bagian 2 (anonim)</b>: pendapat tentang pelaksanaan prosedur di toko. Bagian ini tanpa nama/NIP dan <b>tidak memengaruhi nilai</b>.</li>
+      <li>Layar <b>Selesai</b> muncul. Nilai diumumkan oleh tim QA.</li>
+    </ol>
+  </div>
+
+  <div class="kartu pdBag" id="pd-k-soal"><h3>Jenis Soal</h3>
+    <table class="pdTabel"><tr><th>Jenis</th><th>Cara Menjawab</th></tr>
+      <tr><td>Pilihan Ganda</td><td>Pilih satu jawaban.</td></tr>
+      <tr><td>Checklist</td><td>Boleh pilih lebih dari satu. Tulisan <b>"Pilih maksimal N jawaban"</b> menunjukkan batasnya. Nilai penuh bila semua pilihan benar dipilih.</td></tr>
+      <tr><td>Checklist + Lainnya</td><td>Seperti Checklist, ditambah isian bebas "Lainnya".</td></tr>
+      <tr><td>Ya / Tidak</td><td>Pilih Ya atau Tidak.</td></tr>
+      <tr><td>Likert (skala)</td><td>Pilih tingkat, misalnya Sangat Tidak Setuju s.d. Sangat Setuju. Umumnya tidak dinilai.</td></tr>
+      <tr><td>Uraian</td><td>Tulis jawaban singkat. Tidak dinilai otomatis.</td></tr>
+    </table>
+  </div>
+
+  <div class="kartu pdBag" id="pd-k-waktu"><h3>Waktu Pengerjaan &amp; Kirim Otomatis</h3>
+    <ul>
+      <li>Hitung mundur tampil di pojok kanan atas. Lama pengerjaan sesuai jabatan (umumnya 45 menit).</li>
+      <li>Saat <b>waktu habis</b>, jawaban yang sudah diisi <b>terkirim otomatis</b>. Soal yang belum dijawab dihitung salah.</li>
+      <li>Ada <b>toleransi 10 menit</b> setelah waktu habis untuk sinyal lemah.</li>
+      <li>Waktu dihitung server, jadi mengubah jam HP tidak menambah waktu.</li>
+      <li><b>Bagian 2 (anonim) tidak punya batas waktu</b>, tetapi sebaiknya langsung diisi.</li>
+    </ul>
+    <div class="pdKotak pdAwas"><b>Penting:</b> jangan pindah ke aplikasi lain atau mengunci layar HP terlalu lama. HP "membekukan" halaman yang tidak dilihat, sehingga kirim otomatis tidak berjalan. Bila dibuka lagi lebih dari 10 menit setelah waktu habis, jawaban ditolak.</div>
+  </div>
+
+  <div class="kartu pdBag" id="pd-k-aturan"><h3>Aturan Penting untuk Karyawan</h3>
+    <ul>
+      <li>Satu NIP hanya boleh mengerjakan <b>satu kali</b> per sesi.</li>
+      <li>Setelah menekan <b>Mulai</b> atau <b>Kirim</b>, <b>tunggu sampai ±1 menit</b>. Jangan menekan berulang, memuat ulang, atau menutup halaman. Bila server ramai, halaman mencoba lagi otomatis.</li>
+      <li>Bila sinyal putus atau HP mati: buka lagi alamat website <b>di HP yang sama</b>, pengerjaan dilanjutkan.</li>
+      <li>Soal diacak per peserta; nama dan NIP tampil samar sebagai tanda air.</li>
+    </ul>
+  </div>
+
+  <div class="kartu pdBag" id="pd-k-pesan"><h3>Pesan yang Mungkin Muncul</h3>
+    <table class="pdTabel"><tr><th>Pesan</th><th>Artinya</th><th>Yang Dilakukan</th></tr>
+      <tr><td>Kode tidak ditemukan</td><td>Kode salah ketik, atau sesi sudah dihapus admin</td><td>Cek kode ke pengawas. Bila ada tombol <b>Mulai dari awal</b>, tekan untuk membersihkan HP lalu masukkan kode yang benar.</td></tr>
+      <tr><td>Sesi belum dibuka / sudah ditutup</td><td>Di luar jadwal sesi</td><td>Tunggu jam buka atau hubungi pengawas.</td></tr>
+      <tr><td>Server sedang ramai…</td><td>Banyak peserta bersamaan, atau kuota sesi penuh</td><td>Tunggu, jangan tutup halaman.</td></tr>
+      <tr><td>Batas waktu pengiriman sudah lewat</td><td>Kirim lebih dari 10 menit setelah waktu habis</td><td>Hubungi pengawas. Bila diperpanjang, tekan <b>Coba kirim lagi</b>. Bila tidak diperpanjang, tekan tautan kecil <b>Hapus simpanan &amp; keluar</b>.</td></tr>
+      <tr><td>Data pengerjaan tidak ditemukan / dibatalkan admin</td><td>Pengerjaan dihapus atau di-<i>Izinkan Ulang</i> oleh admin</td><td>Tekan <b>Mulai dari awal</b>, lalu masuk lagi dengan kode yang sama.</td></tr>
+      <tr><td>Sudah pernah mengerjakan</td><td>NIP sudah selesai di sesi ini</td><td>Hubungi pengawas bila ada kendala teknis.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div class="pdTab" data-tab="admin" data-admin="1">
+  <div class="kartu pdBag" id="pd-a-pengantar"><h3>Sekilas Panel Admin</h3>
+    <p>Alamat: <b>https://teamqawarnaabadi-cmyk.github.io/evaluasi/admin.html</b>. Masuk dengan username &amp; kata sandi dari sheet <b>Pengguna</b>; login berlaku 6 jam.</p>
+    <table class="pdTabel"><tr><th>Menu</th><th>Fungsi</th></tr>
+      <tr><td>Beranda &amp; Sesi</td><td>Memantau sesi berjalan, kode akses, jumlah peserta, pengingat CAR, Mode Tayang.</td></tr>
+      <tr><td>Buat Sesi</td><td>Membuat jadwal evaluasi dan kode akses.</td></tr>
+      <tr><td>Soal</td><td>Bank soal, soal aktif, kunci jawaban, topik.</td></tr>
+      <tr><td>Laporan</td><td>Nilai, analisis soal, temuan anonim, partisipasi, unduh laporan.</td></tr>
+      <tr><td>CAR</td><td>Membuat, memantau, memverifikasi, dan mengunduh CAR.</td></tr>
+      <tr><td>Periksa Data</td><td>Cek kesalahan data, hitung ulang nilai, tanda tangan, uji beban, hapus data uji.</td></tr>
+      <tr><td>📖 Panduan</td><td>Halaman ini.</td></tr>
+    </table>
+    <p class="kecil">Data tersimpan di 3 file Google Sheets (Pengaturan, Hasil, Anonim). Panel admin hanyalah "jendela" untuk membaca dan mengubah isinya.</p>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-alur"><h3>Alur Satu Kali Evaluasi (Ringkas)</h3>
+    <ol>
+      <li><b>Siapkan soal</b> di menu Soal → jalankan <b>Periksa Data</b> sampai bersih.</li>
+      <li><b>Buat Sesi</b> per jabatan + batch → bagikan kode akses.</li>
+      <li>Hari H: pantau di <b>Beranda</b> atau <b>Mode Tayang</b> (share screen).</li>
+      <li>Setelah sesi ditutup: buka <b>Laporan</b>; isi Temuan &amp; Rekomendasi (Kasir/Shopkeeper).</li>
+      <li>Bila ada peserta tidak lulus: <b>Buat CAR</b> per Area Manager → Pemantau mengisi tindakan → QA memverifikasi.</li>
+    </ol>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-beranda"><h3>Beranda &amp; Sesi</h3>
+    <ul>
+      <li>Tab <b>Sesi Aktif</b> dan <b>Arsip</b>. Sesi yang ditutup atau lewat jam tutup otomatis pindah ke Arsip.</li>
+      <li>Tiap baris: jadwal, <b>kode akses</b> (tombol salin), status, jumlah <b>Proses / Selesai / Tidak kirim</b>.</li>
+      <li>Halaman <b>diperbarui otomatis setiap 30 detik</b>; tombol <b>Muat Ulang</b> untuk memperbarui segera.</li>
+      <li>Sesi <b>Draf</b> terbuka otomatis 30 menit sebelum jam mulai.</li>
+      <li><b>Strip merah "Belum Ber-CAR"</b>: daftar jabatan · batch yang punya peserta tidak lulus, sesinya selesai, tetapi belum dibuatkan CAR. Klik tombol batch untuk langsung membuat CAR.</li>
+    </ul>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-buat"><h3>Buat Sesi</h3>
+    <ol>
+      <li>Pilih <b>Jabatan</b> dan isi <b>Batch</b> (mis. "Batch 1 - 2027").</li>
+      <li>Isi <b>Tanggal</b>, <b>Jam Mulai</b>, dan <b>Jam Tutup</b>. Jam tutup otomatis 16.00 (atau jam mulai + 1 jam bila terlalu sore) dan <b>harus setelah jam mulai + durasi</b>.</li>
+      <li>Pilih <b>Area</b>. Kasir &amp; Shopkeeper mendapat <b>satu kode per area</b>; SM &amp; ASM <b>satu kode</b> untuk semua area terpilih.</li>
+      <li>Simpan. Sesi tersimpan sebagai <b>Draf</b> dan terbuka otomatis 30 menit sebelum jam mulai.</li>
+    </ol>
+    <div class="pdKotak"><b>Tips:</b> selalu isi tanggal pelaksanaan. Pengingat CAR, laporan, dan Mode Tayang memakai tanggal ini.</div>
+    <h4>Nama Batch</h4>
+    <ul>
+      <li>Satu batch dikenali dari <b>Jabatan + Nama Batch</b>. Nama batch yang sama untuk jabatan berbeda (mis. "Batch 1 - 2027" untuk Kasir dan SM) <b>aman</b>: soal, laporan, CAR, dan hitung ulang tetap terpisah.</li>
+      <li>Beberapa sesi (area/jadwal berbeda) dengan jabatan + nama batch yang sama dihitung sebagai <b>satu batch</b> di laporan.</li>
+      <li>Penulisan harus sama persis. "Batch 1 - 2027" dan "Batch 1 - 2027 2" adalah dua batch berbeda.</li>
+    </ul>
+    <h4>Kapasitas</h4>
+    <ul>
+      <li>Hasil uji beban: sampai <b>±150 orang</b> menekan tombol bersamaan masih lancar (tunggu &lt; 1 menit).</li>
+      <li>Lebih dari itu (mis. SM/ASM via Zoom ±300 orang): <b>bagi menjadi beberapa sesi</b> dengan jam mulai berjarak 10–15 menit.</li>
+    </ul>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-kelola"><h3>Kelola Sesi</h3>
+    <p>Tombol <b>Kelola</b> di baris sesi: ubah batch, kode, tanggal, jam tutup, durasi, kuota; lihat daftar peserta beserta nilainya.</p>
+    <table class="pdTabel"><tr><th>Tombol / Tanda</th><th>Kegunaan</th></tr>
+      <tr><td>Perpanjang Batas Kirim +15 / +30 Menit</td><td>Darurat (mis. sinyal bermasalah). Berlaku untuk semua peserta sesi itu. Peserta lalu menekan <b>Coba kirim lagi</b>.</td></tr>
+      <tr><td>Izinkan Ulang</td><td>Membatalkan hasil satu peserta agar ia bisa mengerjakan ulang dari awal. Hasil lama tercatat "Dibatalkan" dan tidak dihitung. Hanya untuk kendala teknis.</td></tr>
+      <tr><td>Nyasar (area)</td><td>Peserta memakai kode area lain. Hasilnya tetap masuk laporan area tokonya.</td></tr>
+      <tr><td>🖥 Mode Tayang Sesi Ini</td><td>Membuka layar tayang untuk sesi tersebut.</td></tr>
+    </table>
+    <h4>Peserta yang tidak mengirim</h4>
+    <p>Bila waktu habis dan jawaban tidak terkirim (lewat toleransi 10 menit), status menjadi <b>"Mulai, tidak mengirim"</b> tanpa nilai. Pilihan admin: <b>perpanjang batas kirim</b>, <b>Izinkan Ulang</b>, atau <b>dibiarkan</b>.</p>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-tayang"><h3>Mode Tayang (Share Screen)</h3>
+    <ul>
+      <li>Tombol hijau <b>Tayangkan Layar Penuh</b> muncul di Beranda saat jam mulai sesi tiba.</li>
+      <li>Menampilkan semua area dengan jadwal yang sama: Masuk, Mengerjakan, Selesai, Tidak Kirim, <b>Isi Anonim</b>, dan daftar nama lengkap. Diperbarui setiap 30 detik.</li>
+      <li><b>Rata-rata dan jumlah lulus tertutup</b> sampai admin menekan <b>Tampilkan Hasil</b>. Nilai per orang tidak pernah tampil.</li>
+    </ul>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-soal"><h3>Soal</h3>
+    <ul>
+      <li><b>Soal Aktif</b>: soal yang dipakai sesi berikutnya. Klik soal untuk membuka pilihan (jawaban benar berwarna hijau). Gunakan tombol buka/tutup semua.</li>
+      <li><b>Bank Soal</b>: semua soal dengan sakelar Aktif/Tidak aktif; tambah, edit, unduh Word, unduh/unggah Excel.</li>
+      <li>Setiap soal yang dinilai wajib punya <b>topik yang berbeda</b>; topik dipakai di Analisis Soal dan Top 5 CAR. Panel memberi peringatan bila topik kosong atau kembar.</li>
+    </ul>
+    <h4>Kunci Jawaban</h4>
+    <ul>
+      <li>Kunci ditulis dengan huruf pilihan, dipisah titik koma. Contoh Checklist: <code>A;B;D</code>.</li>
+      <li>Huruf kunci harus punya pilihan yang terisi dan tidak boleh kembar. Jumlah huruf kunci = angka "Pilih maksimal N jawaban" di layar karyawan. Sistem otomatis mengabaikan huruf yang pilihannya kosong, tetapi tetap perbaiki di Bank Soal (Periksa Data akan memberi tahu).</li>
+    </ul>
+    <h4>Soal "Dibekukan" per Batch</h4>
+    <p>Saat peserta pertama suatu <b>jabatan + batch</b> menekan Mulai, soal aktif "difoto" ke sheet <b>Arsip Soal Sesi</b>. Seluruh batch itu memakai foto tersebut.</p>
+    <ul>
+      <li><b>Menambah / mengganti soal</b> berlaku untuk <b>batch baru</b>. Agar soal terbaru muncul, buat sesi dengan nama batch baru.</li>
+      <li><b>Memperbaiki kunci yang salah</b> di batch berjalan: gunakan fitur ubah kunci (koreksi) — nilai seluruh peserta batch itu dihitung ulang otomatis. Atau jalankan <b>Periksa Data → Hitung Ulang Nilai</b> (1 klik).</li>
+      <li>Tersedia juga <b>perbaiki salah ketik</b> dan <b>anulir soal</b> untuk batch berjalan.</li>
+      <li><b>Soal Likert</b> diedit seperti soal lain; perubahannya berlaku untuk batch baru.</li>
+    </ul>
+    <h4>Mengedit Langsung di Google Sheets</h4>
+    <p>Boleh. Panel membaca isi Sheets terbaru. Setelah mengedit, jalankan <b>Periksa Data</b> untuk memastikan tidak ada yang salah format (mis. pilihan yang berubah menjadi tanggal).</p>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-laporan"><h3>Laporan</h3>
+    <p>Pilih <b>Jabatan</b> dan <b>Batch</b> → <b>Tampilkan Laporan</b>. Saringan tambahan: Area, Area Manager, Kepala Area. Daftar batch diperbarui setiap kali menu Laporan dibuka.</p>
+    <table class="pdTabel"><tr><th>Tab</th><th>Isi</th></tr>
+      <tr><td>Ringkasan</td><td>Kartu angka (Reguler + Trainee, rata-rata, lulus, rentang nilai), sebaran nilai, tabel per area, Top 5 soal paling banyak salah.</td></tr>
+      <tr><td>Rapot Peserta</td><td>Nilai tiap peserta; klik nama untuk detail jawaban dan riwayat.</td></tr>
+      <tr><td>Analisis Soal</td><td>Persentase salah per soal (klik untuk rincian) dan rekap Likert.</td></tr>
+      <tr><td>Temuan &amp; Rekomendasi</td><td>Khusus jabatan yang mengisi bagian anonim (Kasir/Shopkeeper). Diisi admin dari jawaban anonim.</td></tr>
+      <tr><td>CAR</td><td>Daftar CAR batch ini dan tombol <b>+ Buat CAR</b>.</td></tr>
+      <tr><td>Partisipasi</td><td>Peserta per sesi dan per toko, toko tanpa peserta.</td></tr>
+    </table>
+    <p><b>Unduh Laporan</b> ke Excel, PowerPoint, atau Word (semua atau sebagian bagian).</p>
+    <p class="kecil">Peringatan kuning "peserta tidak punya data jawaban lengkap" hanya muncul bila <b>baris jawaban hilang</b> dari Sheets. Soal yang sekadar tidak dijawab tidak memunculkan peringatan.</p>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-car"><h3>CAR (Corrective Action Request)</h3>
+    <h4>Membuat CAR (manual)</h4>
+    <ol>
+      <li>Klik tombol batch di strip <b>Belum Ber-CAR</b> (Beranda), atau buka <b>Laporan → tab CAR → + Buat CAR</b>.</li>
+      <li>Pilih <b>Area Manager</b>, lalu centang <b>area</b> yang dibuatkan CAR (Area Manager dengan 2 area boleh dipisah atau digabung).</li>
+      <li>Tekan <b>Buat CAR</b>. Nomor otomatis, contoh <b>01/CAR-QA/XII/2026</b>.</li>
+    </ol>
+    <p>Area hanya bisa dipilih bila: <b>semua sesinya sudah selesai</b>, ada <b>peserta tidak lulus</b>, dan <b>belum masuk CAR</b> lain di jabatan + batch yang sama.</p>
+    <h4>Isi CAR</h4>
+    <ul>
+      <li><b>Bagian 1 (Penemu)</b>: terisi otomatis — kategori Minor, Top 5 topik kesalahan terbanyak (dihitung per orang), lampiran daftar peserta tidak lulus. Admin boleh mengedit dan mengubah tanggal terbit.</li>
+      <li><b>Bagian 2 (Tindakan)</b>: diisi Pemantau beserta bukti, lalu dikirim ke QA.</li>
+      <li><b>Bagian 3 (Verifikasi)</b>: diisi QA — tindakan efektif atau tidak, <b>Selesai</b> atau <b>Diperpanjang</b>. Nama verifikator bisa diedit; tanda tangan diambil dari Periksa Data.</li>
+    </ul>
+    <h4>Peserta Susulan → Perbarui Isi CAR</h4>
+    <p>CAR adalah "foto" saat dibuat. Bila ada peserta susulan yang tidak lulus di area yang sama, buka CAR → kotak Lampiran → <b>↻ Perbarui Isi CAR</b>. Nomor, tanggal terbit, dan batas waktu tidak berubah. Tombol hanya ada selama status <b>Menunggu Tindakan</b>, Pemantau belum mengisi apa pun, dan bukan CAR perpanjangan. Teks Penjelasan yang pernah diedit manual akan ditulis ulang.</p>
+    <h4>Batas Waktu &amp; Perpanjangan</h4>
+    <ul>
+      <li>Minor: <b>14 hari kerja</b>; Mayor: 7 hari kerja (Senin–Jumat, tanpa tanggal di sheet <b>Hari Libur</b>).</li>
+      <li>Bila lewat batas dan masih <b>Menunggu Tindakan</b>, CAR <b>diperpanjang otomatis</b>: terbit CAR baru (14 hari kerja) dengan catatan "Perpanjangan dari CAR No. …". Diperpanjang 2 kali diberi tanda merah.</li>
+    </ul>
+    <h4>Lain-lain</h4>
+    <ul>
+      <li><b>Unduh Word</b> memakai form FO-WA-036, per CAR atau semua sekaligus.</li>
+      <li><b>Hapus CAR</b>: perpanjangannya dan file bukti ikut terhapus; area bisa dibuatkan CAR lagi.</li>
+      <li>Upload bukti memerlukan izin Google Drive: jalankan fungsi <code>folderCar</code> sekali di Apps Script.</li>
+    </ul>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-periksa"><h3>Periksa Data</h3>
+    <ul>
+      <li><b>Periksa Sekarang</b>: mengecek isi Sheets (toko, soal, kunci, topik kembar, sesi, pengguna), jawaban yang hilang, nilai tersimpan yang tidak cocok, dan Hari Libur. Jalankan setelah mengedit Sheets dan sebelum membuka sesi.</li>
+      <li><b>Hitung Ulang Nilai</b>: tombol di baris "nilai tidak cocok" — memperbaiki nilai seluruh peserta batch itu dalam 1 klik.</li>
+      <li><b>Tanda Tangan Verifikator</b>: gambar atau unggah sekali; dipakai di Bagian 3 CAR.</li>
+      <li><b>Uji Beban</b>: simulasi banyak peserta bersamaan (batch "UJI BEBAN").</li>
+      <li><b>Bersihkan Data Uji Coba</b>: hapus satu batch — pilih <b>Batch</b>, lalu <b>Jabatan</b> (satu jabatan saja, atau semua jabatan dengan nama batch itu), ketik ulang nama batch, tekan hapus. Tidak bisa dibatalkan.</li>
+    </ul>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-sheets"><h3>Data di Google Sheets</h3>
+    <table class="pdTabel"><tr><th>Sheet</th><th>Isi / Catatan</th></tr>
+      <tr><td>Pengaturan Jabatan</td><td>Durasi (menit), Batas Lulus (%), dan Isi Bagian Anonim per jabatan.</td></tr>
+      <tr><td>Bank Soal</td><td>Seluruh soal, kunci, topik, aktif/tidak.</td></tr>
+      <tr><td>Toko</td><td>Kode Toko, Area, Area Manager, Kepala Area. Menentukan pengelompokan laporan dan CAR.</td></tr>
+      <tr><td>Pengguna</td><td>Akun Admin dan Pemantau beserta area yang boleh dilihat. Kata sandi diatur lewat menu <b>Kuesioner → Atur kata sandi pengguna</b>.</td></tr>
+      <tr><td>Hari Libur</td><td>Tanggal merah untuk perhitungan batas CAR. Isi setiap awal tahun.</td></tr>
+      <tr><td>Sesi, Peserta, Jawaban, Arsip Soal Sesi</td><td>Diisi sistem. Jangan diedit kecuali sangat perlu; setelahnya jalankan Periksa Data.</td></tr>
+      <tr><td>Catatan Error</td><td>Rekam kesalahan sistem dan hasil uji beban.</td></tr>
+    </table>
+    <p class="kecil">Kesalahan mengedit bisa dipulihkan lewat <b>File → Riwayat versi</b> di Google Sheets.</p>
+  </div>
+
+  <div class="kartu pdBag" id="pd-a-pasang"><h3>Memasang Versi Baru (Pembaruan Sistem)</h3>
+    <ol>
+      <li>Apps Script: tempel isi <code>Kode.gs</code> terbaru → <b>Deploy → Kelola Deployment → edit → Versi Baru</b>. Alamat tidak berubah.</li>
+      <li>GitHub: unggah <code>admin.html</code> / <code>index.html</code> terbaru.</li>
+      <li>Buka panel dengan <b>Ctrl+F5</b> agar versi lama di browser tidak terpakai.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ================= PEMANTAU ================= -->
+<div class="pdTab" data-tab="pemantau">
+  <div class="kartu pdBag" id="pd-p-pengantar"><h3>Sekilas untuk Pemantau</h3>
+    <p>Pemantau (Area Manager / atasan) melihat laporan <b>area yang menjadi wewenangnya</b> dan mengisi tindakan perbaikan (<b>Bagian 2</b>) pada CAR. Pemantau tidak bisa mengubah sesi, soal, atau nilai.</p>
+  </div>
+  <div class="kartu pdBag" id="pd-p-masuk"><h3>Masuk</h3>
+    <ol>
+      <li>Buka <b>https://teamqawarnaabadi-cmyk.github.io/evaluasi/admin.html</b>.</li>
+      <li>Masuk dengan username dan kata sandi dari tim QA.</li>
+      <li>Bila ada CAR yang menunggu tindakan, menu <b>CAR</b> langsung terbuka. Bila tidak, menu <b>Laporan</b>.</li>
+    </ol>
+  </div>
+  <div class="kartu pdBag" id="pd-p-laporan"><h3>Melihat Laporan</h3>
+    <ul>
+      <li>Pilih Jabatan dan Batch → <b>Tampilkan Laporan</b>. Hanya area yang diizinkan untuk akun Anda yang tampil.</li>
+      <li>Temuan &amp; Rekomendasi tampil setelah diisi tim QA. Jawaban anonim mentah tidak ditampilkan.</li>
+      <li>Laporan bisa diunduh ke Excel, PowerPoint, atau Word.</li>
+    </ul>
+  </div>
+  <div class="kartu pdBag" id="pd-p-car"><h3>Mengisi CAR (Bagian 2)</h3>
+    <ol>
+      <li>Buka menu <b>CAR</b>, pilih CAR berstatus <b>Menunggu Tindakan</b>, tekan <b>Buka</b>.</li>
+      <li>Baca <b>Bagian 1</b> (Top 5 topik kesalahan) dan <b>lampiran peserta tidak lulus</b>.</li>
+      <li>Isi <b>Divisi</b>, <b>Kepala Divisi / Atasan Langsung</b>, <b>Analisa Penyebab</b>, dan <b>Tindakan Korektif</b>. Tekan <b>Simpan Draf</b> untuk menyimpan sementara.</li>
+      <li>Setelah tindakan dilakukan, pilih <b>Tindakan Telah Dilakukan = Ya</b> dan <b>unggah bukti</b>: foto atau PDF, maks. 5 MB per file, maks. 5 file (absensi briefing, tangkapan layar Zoom, dsb.).</li>
+      <li>Tekan <b>Kirim Ke QA</b>. Status menjadi <b>Siap Verifikasi</b>. Isian masih bisa diubah selama belum diverifikasi.</li>
+    </ol>
+  </div>
+  <div class="kartu pdBag" id="pd-p-batas"><h3>Batas Waktu CAR</h3>
+    <ul>
+      <li>Batas penyelesaian tertera di CAR (Minor 14 hari kerja sejak terbit, tanpa hari libur).</li>
+      <li>Bila sampai batas belum ada tindakan dan bukti, CAR <b>diperpanjang otomatis</b> dan terbit CAR baru. Diperpanjang 2 kali diberi tanda merah.</li>
+      <li>Hasil verifikasi QA (Selesai / Diperpanjang) tampil di Bagian 3 dan bisa diunduh sebagai Word.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= TANYA JAWAB ================= -->
+<div class="pdTab" data-tab="tanya">
+  <div class="kartu pdBag" id="pd-t-peserta"><h3>Seputar Peserta</h3>
+    <p><b>HP mati / sinyal putus saat mengerjakan, apakah jawaban hilang?</b><br>Tidak. Jawaban tersimpan di HP. Buka lagi alamat website di HP yang sama. Waktu tetap berjalan sejak Mulai.</p>
+    <p><b>Waktu habis tetapi halaman tertutup?</b><br>Dibuka lagi dalam 10 menit setelah waktu habis: terkirim otomatis. Lebih dari itu: ditolak; admin bisa memperpanjang batas kirim atau Izinkan Ulang.</p>
+    <p><b>Halaman karyawan "macet" karena sesinya sudah dihapus?</b><br>Tekan <b>Mulai dari awal</b> (versi terbaru). Cara darurat: buka website di mode Incognito atau hapus data situs di browser.</p>
+    <p><b>Peserta memakai kode area lain?</b><br>Tidak perlu diubah. Hasil tetap masuk laporan area tokonya (tanda "Nyasar" hanya informasi).</p>
+    <p><b>Peserta ingin mengulang karena kendala teknis?</b><br>Admin menekan <b>Izinkan Ulang</b> di Kelola sesi; peserta masuk lagi dengan kode dan NIP yang sama.</p>
+    <p><b>Kuota sesi penuh padahal ada peserta lain?</b><br>Naikkan kuota di Kelola sesi.</p>
+    <p><b>Apakah jawaban anonim bisa ditelusuri?</b><br>Tidak. Disimpan di file terpisah tanpa nama, NIP, kode toko, atau jam, dan urutannya diacak.</p>
+  </div>
+  <div class="kartu pdBag" id="pd-t-soal"><h3>Seputar Soal &amp; Nilai</h3>
+    <p><b>Saya menambah soal, kenapa tidak muncul?</b><br>Soal dibekukan per jabatan + batch. Buat sesi dengan <b>nama batch baru</b>.</p>
+    <p><b>Kunci jawaban ternyata salah setelah sesi berjalan?</b><br>Perbaiki kunci lewat fitur koreksi di menu Soal (nilai dihitung ulang otomatis), atau perbaiki lalu tekan <b>Hitung Ulang Nilai</b> di Periksa Data.</p>
+    <p><b>Soal Checklist tertulis "Pilih maksimal 5" padahal pilihannya 4?</b><br>Kunci soal berisi huruf yang pilihannya kosong atau huruf kembar. Perbaiki kunci di Bank Soal, lalu Hitung Ulang Nilai.</p>
+    <p><b>Muncul "nilai tidak cocok" di Periksa Data?</b><br>Biasanya karena kunci diubah setelah peserta mengerjakan. Tekan <b>Hitung Ulang Nilai</b>.</p>
+  </div>
+  <div class="kartu pdBag" id="pd-t-car"><h3>Seputar CAR</h3>
+    <p><b>Kenapa area tidak bisa dipilih saat Buat CAR?</b><br>Masih ada sesi area itu yang belum selesai, tidak ada peserta tidak lulus, atau area sudah masuk CAR lain di batch ini.</p>
+    <p><b>Kenapa tidak muncul di strip "Belum Ber-CAR"?</b><br>Semua peserta lulus, sesi belum ditutup, atau semua area sudah ber-CAR.</p>
+    <p><b>Ada peserta susulan yang tidak lulus setelah CAR dibuat?</b><br>Buka CAR → <b>Perbarui Isi CAR</b> (selama Pemantau belum mengisi).</p>
+    <p><b>Upload bukti gagal "Tidak dapat terhubung"?</b><br>Izin Google Drive belum diberikan. Jalankan fungsi <code>folderCar</code> sekali di Apps Script.</p>
+  </div>
+  <div class="kartu pdBag" id="pd-t-admin"><h3>Seputar Panel Admin</h3>
+    <p><b>Batch baru tidak muncul di Laporan?</b><br>Buka ulang menu Laporan atau tekan Ctrl+F5.</p>
+    <p><b>Waktu tampil aneh (mis. 1899)?</b><br>Format sel jam di Sheets berubah. Jalankan Periksa Data; versi terbaru sudah merapikannya otomatis.</p>
+    <p><b>Lupa kata sandi / akun baru?</b><br>Buka file Google Sheets Pengaturan → menu <b>Kuesioner → Atur kata sandi pengguna</b>. Kata sandi disimpan tersandi, jadi tidak bisa dibaca langsung di sheet.</p>
+    <p><b>Panel terasa versi lama setelah pembaruan?</b><br>Tekan Ctrl+F5.</p>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
   <section class="halaman" id="hCar">
     <div class="kartu" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
       <div style="min-width:170px"><label class="judul" for="carJab" style="margin-top:0">Jabatan</label><select id="carJab"><option value="">Semua Jabatan</option></select></div>
@@ -488,7 +846,7 @@ async function masukApp() {
   const peran = sessionStorage.getItem('adm_peran');
   if (!peran) { keluar('Silakan masuk lagi untuk memuat menu terbaru.'); return; }   // sesi login dari versi lama
   const pemantau = peran !== 'Admin Utama';
-  document.querySelectorAll('.nav button[data-h]').forEach(b => b.style.display = pemantau && !['hLaporan', 'hCar'].includes(b.dataset.h) ? 'none' : '');
+  document.querySelectorAll('.nav button[data-h]').forEach(b => b.style.display = pemantau && !['hLaporan', 'hCar', 'hPanduan'].includes(b.dataset.h) ? 'none' : '');
   if (pemantau) {
     const c = await api('adm_carDaftar', {}, { diam: true });
     if (c.ok) { CARS.hal = c.car; CARS.hariIni = c.hariIni; tandaNavCar(); }
@@ -511,6 +869,7 @@ function bukaHalaman(id) {
   if (id === 'hLaporan') siapkanLaporan();
   if (id === 'hPeriksa') { isiPilihanHapus(); siapkanTtd(); }
   if (id === 'hCar') { CARD = null; muatCarHal(false); }
+  if (id === 'hPanduan') siapkanPanduan();
 }
 document.querySelectorAll('.nav button[data-h]').forEach(b => b.onclick = () => bukaHalaman(b.dataset.h));
 
@@ -2416,6 +2775,50 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && TAYANG && 
 
 $('carStatus').onchange = gambarCarHal; $('carJab').onchange = gambarCarHal;
 if (TOKEN) masukApp();
+
+/* ---------- Panduan penggunaan ---------- */
+let PD_TAB = null;
+function pdBoleh(el) { return !el.dataset.admin || adminUtama(); }
+function siapkanPanduan() {
+  document.querySelectorAll('.pdTabNav button').forEach(b => b.style.display = pdBoleh(b) ? '' : 'none');
+  if (!PD_TAB || (PD_TAB === 'admin' && !adminUtama())) PD_TAB = adminUtama() ? 'admin' : 'pemantau';
+  if ($('pdCari').value.trim()) cariPanduan(); else tabPanduan(PD_TAB);
+}
+function tabPanduan(t) {
+  PD_TAB = t; $('pdCari').value = ''; $('pdInfoCari').style.display = 'none';
+  document.querySelectorAll('.pdTabNav button').forEach(b => b.classList.toggle('aktif', b.dataset.pd === t));
+  document.querySelectorAll('.pdTab').forEach(x => x.style.display = x.dataset.tab === t ? '' : 'none');
+  document.querySelectorAll('.pdBag').forEach(x => x.style.display = '');
+  daftarIsiPanduan();
+}
+function daftarIsiPanduan() {
+  const bag = [...document.querySelectorAll('.pdTab')].filter(x => x.style.display !== 'none')
+    .flatMap(t => [...t.querySelectorAll('.pdBag')].filter(b => b.style.display !== 'none'));
+  $('pdDaftarIsi').innerHTML = bag.length ? bag.map(b => `<a href="#${b.id}" data-ke="${b.id}">${esc(b.querySelector('h3').textContent)}</a>`).join('') : '<div class="kecil">Tidak ada hasil.</div>';
+  $('pdDaftarIsi').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); $(a.dataset.ke).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+}
+function cariPanduan() {
+  const q = $('pdCari').value.trim().toLowerCase();
+  if (!q) { tabPanduan(PD_TAB); return; }
+  const kata = q.split(/\s+/);
+  let n = 0;
+  document.querySelectorAll('.pdTabNav button').forEach(b => b.classList.remove('aktif'));
+  document.querySelectorAll('.pdTab').forEach(t => {
+    let ada = 0;
+    t.querySelectorAll('.pdBag').forEach(b => {
+      const cocok = pdBoleh(t) && kata.every(k => b.textContent.toLowerCase().includes(k));
+      b.style.display = cocok ? '' : 'none'; if (cocok) { ada++; n++; }
+    });
+    t.style.display = ada ? '' : 'none';
+  });
+  $('pdInfoCari').style.display = '';
+  $('pdInfoCari').innerHTML = n ? `Ditemukan <b>${n}</b> bagian untuk "<b>${esc(q)}</b>". <a href="#" id="pdBersih">Hapus pencarian</a>` : `Tidak ada bagian yang memuat "<b>${esc(q)}</b>". <a href="#" id="pdBersih">Hapus pencarian</a>`;
+  $('pdBersih').onclick = e => { e.preventDefault(); tabPanduan(PD_TAB); };
+  daftarIsiPanduan();
+}
+document.querySelectorAll('.pdTabNav button').forEach(b => b.onclick = () => tabPanduan(b.dataset.pd));
+$('pdCari').oninput = cariPanduan;
+$('pdCetak').onclick = () => { document.body.classList.add('cetakPanduan'); window.print(); setTimeout(() => document.body.classList.remove('cetakPanduan'), 500); };
 </script>
 <div id="tayang" style="display:none"></div>
 <div id="dlgCar" style="display:none;position:fixed;inset:0;background:rgba(15,29,46,.55);z-index:900;padding:0 14px"></div>
