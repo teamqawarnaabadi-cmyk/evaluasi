@@ -2297,9 +2297,11 @@ async function carBeranda() {
     <span>📋 CAR: <b>${siap}</b> siap diverifikasi · <b>${tunggu}</b> menunggu tindakan Pemantau${batas ? ` · <b style="color:var(--merah)">${batas} batas hari ini</b>` : ''}${dua ? ` · <b style="color:var(--merah)">${dua} sudah diperpanjang 2 kali</b>` : ''}</span>
     <button class="kecil" onclick="bukaHalaman('hCar')">Buka CAR</button></div>` : '';
   const p = await api('adm_carPengingat', {}, { diam: true });
-  $('carPengingat').innerHTML = p.ok ? p.belum.map(b => `<div class="peringatan" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fdecea;border-color:#f3b4ad;color:#7a1f16">
-    <span>⚠ <b>Belum Dibuatkan CAR:</b> ${esc(b.jabatan)} · ${esc(b.batch)} – ${b.am} Area Manager (${b.area} area) punya peserta tidak lulus dan sesinya sudah selesai.</span>
-    <button class="kecil utama" onclick="bukaBuatCarDari(${esc(JSON.stringify(b.jabatan))}, ${esc(JSON.stringify(b.batch))})">Buat CAR</button></div>`).join('') : '';
+  // Satu strip ringkas: tiap batch jadi "chip" yang bisa diklik untuk langsung membuat CAR
+  $('carPengingat').innerHTML = p.ok && p.belum.length ? `<div class="peringatan" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdecea;border-color:#f3b4ad;color:#7a1f16;padding:8px 12px">
+    <span title="Ada peserta tidak lulus dan sesinya sudah selesai">⚠ <b>Belum Ber-CAR:</b></span>
+    ${p.belum.map(b => `<button class="kecil" style="background:#fff;border-color:#e3a39b;color:#7a1f16;padding:3px 10px" title="${b.am} Area Manager · ${b.area} area — klik untuk buat CAR"
+      onclick="bukaBuatCarDari(${esc(JSON.stringify(b.jabatan))}, ${esc(JSON.stringify(b.batch))})">${esc(b.jabatan)} · ${esc(b.batch)} <b>(${b.area} area)</b> ›</button>`).join('')}</div>` : '';
 }
 
 
