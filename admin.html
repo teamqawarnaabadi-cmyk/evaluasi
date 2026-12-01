@@ -1478,6 +1478,16 @@ function kataDasar(w) {
   return d;
 }
 const kataJawaban = t => [...new Set(normalJawaban(t).split(' ').filter(w => w.length >= 3 && !STOP_KATA.has(w) && !/^\d+$/.test(w)))];
+// Nomor responden ringkas: "#1, #2, #3 +47" (daftar lengkap muncul saat kursor diarahkan / diklik)
+function ringkasNo(no) {
+  if (no.length <= 3) return no.map(n => '#' + n).join(', ');
+  return `<span title="${no.map(n => '#' + n).join(', ')}" style="cursor:help;white-space:nowrap">${no.slice(0, 3).map(n => '#' + n).join(', ')} <b style="color:var(--biru)">+${no.length - 3}</b></span>`;
+}
+function areaRingkas(obj) {
+  const e = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+  if (e.length <= 3) return esc(teksArea(obj));
+  return `<span title="${esc(teksArea(obj))}" style="cursor:help">${esc(e.slice(0, 3).map(([a, c]) => a + ' ' + c).join(' · '))} <b style="color:var(--biru)">+${e.length - 3} area</b></span>`;
+}
 function teksArea(obj) { return Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([a, c]) => a + ' ' + c).join(' · '); }
 function kelompokJawaban(isi) {
   const g = {};
@@ -1504,14 +1514,14 @@ function badanUraian(k) {
     ${kata.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span class="kecil">Kata yang sering muncul (klik untuk menyaring):</span>${kata.map(x => chip(x, x.d === pilih)).join('')}${pilih ? `<a href="#" class="kecil" onclick="pilihKataSuara(${k}, '');return false">Tampilkan semua</a>` : ''}</div>` : ''}
     ${pilih ? `<div class="kecil" style="margin-bottom:6px">Menampilkan ${tampil.length} jawaban yang memuat kata terpilih.</div>` : ''}
     ${grup.length ? `<div class="geser" style="max-height:520px;overflow:auto"><table class="kecilTabel"><tr><th style="width:110px">No</th><th>Jawaban <span style="font-weight:400">· urut dari responden terbanyak</span></th><th style="width:80px">Jumlah</th><th style="width:220px">Area</th></tr>
-      ${grup.map(g => `<tr><td class="kecil">${g.no.map(n => '#' + n).join(', ')}</td><td style="white-space:normal">${esc(g.t)}</td><td>${g.no.length > 1 ? `<span style="background:#e8f0f8;color:var(--biru);padding:2px 8px;border-radius:10px;white-space:nowrap">${g.no.length} orang</span>` : '1'}</td><td class="kecil" style="white-space:normal">${esc(teksArea(g.area))}</td></tr>`).join('')}</table></div>
-      ${grup.some(g => g.no.length > 1) ? '<div class="kecil" style="margin-top:4px">"2 orang" atau lebih = jawaban dengan penulisan sama (beda huruf besar/kecil, tanda baca, atau spasi saja). Jawaban yang maksudnya sama tetapi kata-katanya beda tetap terpisah; gunakan kata kunci atau Salin untuk AI.</div>' : ''}`
+      ${grup.map(g => `<tr><td class="kecil" style="white-space:normal">${ringkasNo(g.no)}</td><td style="white-space:normal">${esc(g.t)}</td><td>${g.no.length > 1 ? `<span style="background:#e8f0f8;color:var(--biru);padding:2px 8px;border-radius:10px;white-space:nowrap">${g.no.length} orang</span>` : '1'}</td><td class="kecil" style="white-space:normal">${areaRingkas(g.area)}</td></tr>`).join('')}</table></div>
+      ${grup.some(g => g.no.length > 1) ? '<div class="kecil" style="margin-top:4px">"2 orang" atau lebih = penulisan sama persis.</div>' : ''}`
       : '<div class="kecil">Tidak ada jawaban berisi masukan' + (pilih ? ' dengan kata ini' : '') + '.</div>'}
     ${kosong.length ? `<details style="border:1px solid #e3efe6;border-radius:8px;background:#f7fbf8;margin-top:10px"><summary style="padding:8px 12px;cursor:pointer;color:#1e6b3c"><b>Tidak ada kendala / sudah sesuai (${kosong.length} jawaban)</b> <span class="kecil">urut dari terbanyak · klik untuk membuka</span></summary>
       <div style="padding:0 12px 10px">
-        <div style="display:flex;flex-wrap:wrap;gap:6px">${grupKosong.filter(g => g.t.split(/\s+/).length <= 6).map(g => `<span title="${esc(g.no.map(n => '#' + n).join(', '))}" style="background:#fff;border:1px solid #d9e8dd;padding:3px 9px;border-radius:8px;font-size:13px">${esc(g.t)} <b>${g.no.length}</b></span>`).join('')}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${grupKosong.filter(g => g.t.split(/\s+/).length <= 6).map(g => `<span title="${esc(g.no.length > 20 ? g.no.slice(0, 20).map(n => '#' + n).join(', ') + ' …' : g.no.map(n => '#' + n).join(', '))}" style="background:#fff;border:1px solid #d9e8dd;padding:3px 9px;border-radius:8px;font-size:13px">${esc(g.t)} <b>${g.no.length}</b></span>`).join('')}</div>
         ${grupKosong.some(g => g.t.split(/\s+/).length > 6) ? `<div class="kecil" style="margin:8px 0 4px">Kalimat lebih panjang yang isinya menyatakan sudah sesuai (periksa sekilas):</div>
-        <div style="max-height:260px;overflow:auto;background:#fff;border:1px solid #d9e8dd;border-radius:8px">${grupKosong.filter(g => g.t.split(/\s+/).length > 6).map(g => `<div style="padding:6px 10px;border-bottom:1px solid #eef3ef;font-size:13px"><span class="kecil">${g.no.map(n => '#' + n).join(', ')}</span> ${esc(g.t)} <span class="kecil">· ${esc(teksArea(g.area))}</span></div>`).join('')}</div>` : ''}
+        <div style="max-height:260px;overflow:auto;background:#fff;border:1px solid #d9e8dd;border-radius:8px">${grupKosong.filter(g => g.t.split(/\s+/).length > 6).map(g => `<div style="padding:6px 10px;border-bottom:1px solid #eef3ef;font-size:13px"><span class="kecil">${ringkasNo(g.no)}</span> ${esc(g.t)} <span class="kecil">· ${esc(teksArea(g.area))}</span></div>`).join('')}</div>` : ''}
       </div></details>` : ''}`;
 }
 function pilihKataSuara(k, d) {
