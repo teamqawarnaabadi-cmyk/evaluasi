@@ -213,7 +213,7 @@
       <button data-h="hLaporan">Laporan</button>
       <button data-h="hCar">CAR</button>
       <button data-h="hPeriksa">Periksa Data</button>
-      <button data-h="hPanduan">📖 Panduan</button>
+      <button data-h="hPanduan">Panduan</button>
       <button id="btnKeluar" class="bahaya">Keluar</button>
     </div>
   </div>
@@ -404,19 +404,19 @@
     <div class="kartu pdAtas">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div>
-          <h2 style="margin:0">📖 Panduan Penggunaan</h2>
+          <h2 style="margin:0">Panduan Penggunaan</h2>
           <div class="kecil">Website Evaluasi Karyawan · diperbarui 1 Desember 2026</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="pdCari" placeholder="Cari di panduan… (mis. kunci, CAR, waktu habis)" style="min-width:280px">
-          <button id="pdCetak" title="Cetak atau simpan sebagai PDF">🖨 Cetak / PDF</button>
+          <button id="pdCetak" title="Cetak atau simpan sebagai PDF">Cetak / PDF</button>
         </div>
       </div>
       <div class="nav pdTabNav" style="margin-top:12px">
-        <button data-pd="karyawan">👤 Karyawan (Peserta)</button>
-        <button data-pd="admin" data-admin="1">🛠 Admin (Tim QA)</button>
-        <button data-pd="pemantau">🧭 Pemantau (Area Manager)</button>
-        <button data-pd="tanya">❓ Tanya Jawab &amp; Masalah</button>
+        <button data-pd="karyawan">Karyawan (Peserta)</button>
+        <button data-pd="admin" data-admin="1">Admin (Tim QA)</button>
+        <button data-pd="pemantau">Pemantau (Area Manager)</button>
+        <button data-pd="tanya">Tanya Jawab &amp; Masalah</button>
       </div>
       <div class="kecil" id="pdInfoCari" style="margin-top:8px;display:none"></div>
     </div>
@@ -439,7 +439,7 @@
       <li><b>Masukkan kode akses.</b> Kasir &amp; Shopkeeper: kode berbeda per area, pakai kode area sendiri. SM &amp; ASM: satu kode untuk semua area di jadwal itu.</li>
       <li><b>Isi identitas</b>: NIP, nama, kode toko, dan status (<b>Reguler</b> atau <b>Trainee</b>; Trainee mengisi tanggal masuk).</li>
       <li><b>Periksa data</b>, lalu tekan <b>Mulai</b>. Waktu mulai dihitung oleh server setelah soal tampil.</li>
-      <li><b>Kerjakan soal.</b> Setiap jawaban langsung tersimpan di HP (muncul tulisan ✓ Tersimpan). Gunakan <b>Sebelumnya / Berikutnya</b> atau <b>Lihat semua nomor soal</b> untuk melompat.</li>
+      <li><b>Kerjakan soal.</b> Setiap jawaban langsung tersimpan di HP (muncul tulisan Tersimpan). Gunakan <b>Sebelumnya / Berikutnya</b> atau <b>Lihat semua nomor soal</b> untuk melompat.</li>
       <li>Tekan <b>Kirim</b> sebelum waktu habis. Sebelum terkirim, muncul layar <b>Periksa sebelum kirim</b>.</li>
       <li><b>Kasir &amp; Shopkeeper</b> lalu mengisi <b>Bagian 2 (anonim)</b>: pendapat tentang pelaksanaan prosedur di toko. Bagian ini tanpa nama/NIP dan <b>tidak memengaruhi nilai</b>.</li>
       <li>Layar <b>Selesai</b> muncul. Nilai diumumkan oleh tim QA.</li>
@@ -500,7 +500,7 @@
       <tr><td>Laporan</td><td>Nilai, analisis soal, temuan anonim, partisipasi, unduh laporan.</td></tr>
       <tr><td>CAR</td><td>Membuat, memantau, memverifikasi, dan mengunduh CAR.</td></tr>
       <tr><td>Periksa Data</td><td>Cek kesalahan data, hitung ulang nilai, tanda tangan, uji beban, hapus data uji.</td></tr>
-      <tr><td>📖 Panduan</td><td>Halaman ini.</td></tr>
+      <tr><td>Panduan</td><td>Halaman ini.</td></tr>
     </table>
     <p class="kecil">Data tersimpan di 3 file Google Sheets (Pengaturan, Hasil, Anonim). Panel admin hanyalah "jendela" untuk membaca dan mengubah isinya.</p>
   </div>
@@ -552,7 +552,7 @@
       <tr><td>Perpanjang Batas Kirim +15 / +30 Menit</td><td>Darurat (mis. sinyal bermasalah). Berlaku untuk semua peserta sesi itu. Peserta lalu menekan <b>Coba kirim lagi</b>.</td></tr>
       <tr><td>Izinkan Ulang</td><td>Membatalkan hasil satu peserta agar ia bisa mengerjakan ulang dari awal. Hasil lama tercatat "Dibatalkan" dan tidak dihitung. Hanya untuk kendala teknis.</td></tr>
       <tr><td>Nyasar (area)</td><td>Peserta memakai kode area lain. Hasilnya tetap masuk laporan area tokonya.</td></tr>
-      <tr><td>🖥 Mode Tayang Sesi Ini</td><td>Membuka layar tayang untuk sesi tersebut.</td></tr>
+      <tr><td>Mode Tayang Sesi Ini</td><td>Membuka layar tayang untuk sesi tersebut.</td></tr>
     </table>
     <h4>Peserta yang tidak mengirim</h4>
     <p>Bila waktu habis dan jawaban tidak terkirim (lewat toleransi 10 menit), status menjadi <b>"Mulai, tidak mengirim"</b> tanpa nilai. Pilihan admin: <b>perpanjang batas kirim</b>, <b>Izinkan Ulang</b>, atau <b>dibiarkan</b>.</p>
@@ -618,7 +618,7 @@
       <li><b>Bagian 3 (Verifikasi)</b>: diisi QA — tindakan efektif atau tidak, <b>Selesai</b> atau <b>Diperpanjang</b>. Nama verifikator bisa diedit; tanda tangan diambil dari Periksa Data.</li>
     </ul>
     <h4>Peserta Susulan → Perbarui Isi CAR</h4>
-    <p>CAR adalah "foto" saat dibuat. Bila ada peserta susulan yang tidak lulus di area yang sama, buka CAR → kotak Lampiran → <b>↻ Perbarui Isi CAR</b>. Nomor, tanggal terbit, dan batas waktu tidak berubah. Tombol hanya ada selama status <b>Menunggu Tindakan</b>, Pemantau belum mengisi apa pun, dan bukan CAR perpanjangan. Teks Penjelasan yang pernah diedit manual akan ditulis ulang.</p>
+    <p>CAR adalah "foto" saat dibuat. Bila ada peserta susulan yang tidak lulus di area yang sama, buka CAR → kotak Lampiran → <b>Perbarui Isi CAR</b>. Nomor, tanggal terbit, dan batas waktu tidak berubah. Tombol hanya ada selama status <b>Menunggu Tindakan</b>, Pemantau belum mengisi apa pun, dan bukan CAR perpanjangan. Teks Penjelasan yang pernah diedit manual akan ditulis ulang.</p>
     <h4>Batas Waktu &amp; Perpanjangan</h4>
     <ul>
       <li>Minor: <b>14 hari kerja</b>; Mayor: 7 hari kerja (Senin–Jumat, tanpa tanggal di sheet <b>Hari Libur</b>).</li>
