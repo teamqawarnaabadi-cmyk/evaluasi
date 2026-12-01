@@ -2072,7 +2072,10 @@ function gambarDetailCar() {
     ${c.baru ? `<div class="peringatan">CAR ini sudah diperpanjang → <a href="#" onclick="bukaCar('${esc(c.baru)}','${CARD.wadah}');return false"><b>CAR No. ${esc(c.baru)}</b></a></div>` : ''}
     <div class="bag"><div class="hd"><span>Bagian 1 – Penemu</span><span class="kecil" style="color:#fff">${c.bolehIsi1 ? 'Terisi Otomatis · Bisa Diedit Admin' : 'Hanya Dibaca'}</span></div><div class="bd">${b1}
       <div class="full kecil">📌 Sumber: dibuat otomatis dari Laporan Hasil Evaluasi Pemahaman SOP ${esc(c.jabatan)} (${esc(c.batch)}), Panel Evaluasi. <span class="lencana l-trial">TRIAL – Uji Coba, Belum Ada SOP</span></div></div></div>
-    <div class="kartu"><h3 style="margin:0 0 8px">Lampiran – Peserta Tidak Lulus (${c.lampiran.length} Orang)</h3>${lamp}</div>
+    <div class="kartu"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0">Lampiran – Peserta Tidak Lulus (${c.lampiran.length} Orang)</h3>
+      ${c.bolehPerbarui ? `<button class="kecil" onclick="perbaruiCar(${esc(JSON.stringify(c.no))})" title="Ambil ulang peserta tidak lulus (termasuk peserta susulan) dan Top 5 topik">↻ Perbarui Isi CAR</button>` : ''}</div>
+      ${c.bolehPerbarui ? '<p class="kecil" style="margin:0 0 8px">Ada peserta susulan yang tidak lulus? Tekan <b>Perbarui Isi CAR</b>. Bisa dipakai selama Pemantau belum mengisi Bagian 2.</p>' : ''}${lamp}</div>
     <div class="bag"><div class="hd"><span>Bagian 2 – Tindakan</span><span class="kecil" style="color:#fff">${c.bolehIsi2 ? 'Silakan Diisi' : 'Diisi Pemantau · Hanya Dibaca'}</span></div><div class="bd">${b2}</div></div>
     <div class="bag"><div class="hd" style="background:var(--hijau)"><span>Bagian 3 – Verifikasi</span><span class="kecil" style="color:#fff">Diisi QA / Penjamin Mutu (Panel Admin)</span></div><div class="bd">${b3}</div></div>`;
 }
@@ -2130,6 +2133,13 @@ async function simpanCar3() {
   bukaCar(CARD.car.no, CARD.wadah);
 }
 
+async function perbaruiCar(no) {
+  if (!confirm(`Perbarui isi CAR ${no}?\n\nDaftar peserta tidak lulus dan Top 5 topik di Penjelasan diambil ulang dari Laporan (peserta susulan ikut masuk).\n\nNomor, tanggal terbit, dan batas waktu CAR TIDAK berubah. Bila teks Penjelasan pernah Anda edit manual, teks itu diganti ulang otomatis.`)) return;
+  const j = await api('adm_carPerbarui', { no });
+  if (!j.ok) { alert(j.pesan); return; }
+  alert(j.baru === j.lama ? `Isi CAR diperbarui. Jumlah peserta tidak lulus tetap ${j.baru} orang.` : `Isi CAR diperbarui: ${j.lama} → ${j.baru} peserta tidak lulus.`);
+  bukaCar(no, CARD.wadah);
+}
 async function hapusCar(no, wadah) {
   const semua = (wadah === 'tCar' ? CARS.lap : CARS.hal);
   const rantai = []; let x = semua.find(c => c.no === no);
