@@ -230,13 +230,13 @@
           <button role="tab" id="tabArsip" onclick="pilihTabSesi('arsip')">Arsip <span id="nArsip"></span></button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button id="btnTayang" class="utama" style="display:none;background:var(--hijau);border-color:var(--hijau)" onclick="klikTayang()">🖥 Tayangkan Layar Penuh</button>
+          <button id="btnTayang" class="utama" style="display:none;background:var(--hijau);border-color:var(--hijau)" onclick="klikTayang()">Tayangkan Layar Penuh</button>
           <input type="text" id="saringCari" placeholder="Cari batch / area / kode" style="width:220px">
           <button id="btnMuatUlang">↻ Muat Ulang</button>
         </div>
       </div>
       <div class="geser"><table id="tabelSesi" class="tabelSesi"></table></div>
-      <div class="kecil" style="margin-top:8px" id="ketSesi">Sesi yang sudah <b>Ditutup</b> otomatis pindah ke tab Arsip (bisa dibuka lagi dari sana). Proses = sedang mengerjakan · Tidak kirim = waktu habis tanpa kiriman. <span id="diperbaruiSesi"></span></div>
+      <div class="kecil" style="margin-top:8px" id="ketSesi">Sesi yang ditutup dipindahkan ke tab Arsip. Proses: sedang mengerjakan. Tidak kirim: waktu habis tanpa pengiriman. <span id="diperbaruiSesi"></span></div>
     </div>
     <div id="panelSesi"></div>
     <div id="pilihTayang" style="display:none;position:fixed;inset:0;background:rgba(15,29,46,.55);z-index:900;padding:0 14px"></div>
@@ -378,7 +378,7 @@
           <button id="ubPpt" style="border-color:#b5470f;color:#b5470f;font-weight:600">PowerPoint</button>
           <button id="ubWord" style="font-weight:600">Word</button>
         </div>
-        <div class="kecil" style="margin-top:8px">Isi mengikuti saringan yang sedang dipilih (area, Area Manager, Kepala Area).</div>
+        <div class="kecil" style="margin-top:8px">Isi laporan mengikuti saringan yang dipilih.</div>
       </div>
     </div>
     <div id="isiLap" style="display:none">
@@ -406,7 +406,7 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div>
           <h2 style="margin:0">Panduan Penggunaan</h2>
-          <div class="kecil">Website Evaluasi Karyawan · diperbarui 3 Desember 2026 (temuan per area dengan AI)</div>
+          <div class="kecil">Website Evaluasi Karyawan · diperbarui 4 Desember 2026</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="pdCari" placeholder="Cari di panduan… (mis. kunci, CAR, waktu habis)" style="min-width:280px">
@@ -480,11 +480,11 @@
 
   <div class="kartu pdBag" id="pd-k-pesan"><h3>Pesan yang Mungkin Muncul</h3>
     <table class="pdTabel"><tr><th>Pesan</th><th>Artinya</th><th>Yang Dilakukan</th></tr>
-      <tr><td>Kode tidak ditemukan</td><td>Kode salah ketik, atau sesi sudah dihapus admin</td><td>Cek kode ke pengawas. Bila ada tombol <b>Mulai dari awal</b>, tekan untuk membersihkan HP lalu masukkan kode yang benar.</td></tr>
+      <tr><td>Kode tidak ditemukan</td><td>Kode salah ketik, atau sesi sudah dihapus admin</td><td>Cek kode ke pengawas. Bila ada tombol <b>Mulai dari Awal</b>, tekan untuk membersihkan HP lalu masukkan kode yang benar.</td></tr>
       <tr><td>Sesi belum dibuka / sudah ditutup</td><td>Di luar jadwal sesi</td><td>Tunggu jam buka atau hubungi pengawas.</td></tr>
       <tr><td>Server sedang ramai…</td><td>Banyak peserta bersamaan, atau kuota sesi penuh</td><td>Tunggu, jangan tutup halaman.</td></tr>
-      <tr><td>Batas waktu pengiriman sudah lewat</td><td>Kirim lebih dari 10 menit setelah waktu habis</td><td>Hubungi pengawas. Bila diperpanjang, tekan <b>Coba kirim lagi</b>. Bila tidak diperpanjang, tekan tautan kecil <b>Hapus simpanan &amp; keluar</b>.</td></tr>
-      <tr><td>Data pengerjaan tidak ditemukan / dibatalkan admin</td><td>Pengerjaan dihapus atau di-<i>Izinkan Ulang</i> oleh admin</td><td>Tekan <b>Mulai dari awal</b>, lalu masuk lagi dengan kode yang sama.</td></tr>
+      <tr><td>Batas waktu pengiriman sudah lewat</td><td>Kirim lebih dari 10 menit setelah waktu habis</td><td>Hubungi pengawas. Bila diperpanjang, tekan <b>Coba kirim lagi</b>. Bila tidak diperpanjang, tekan tautan kecil <b>Hapus data tersimpan dan keluar</b>.</td></tr>
+      <tr><td>Data pengerjaan tidak ditemukan / dibatalkan admin</td><td>Pengerjaan dihapus atau di-<i>Izinkan Ulang</i> oleh admin</td><td>Tekan <b>Mulai dari Awal</b>, lalu masuk lagi dengan kode yang sama.</td></tr>
       <tr><td>Sudah pernah mengerjakan</td><td>NIP sudah selesai di sesi ini</td><td>Hubungi pengawas bila ada kendala teknis.</td></tr>
     </table>
   </div>
@@ -579,7 +579,7 @@
       <li>Huruf kunci harus punya pilihan yang terisi dan tidak boleh kembar. Jumlah huruf kunci = angka "Pilih maksimal N jawaban" di layar karyawan. Sistem otomatis mengabaikan huruf yang pilihannya kosong, tetapi tetap perbaiki di Bank Soal (Periksa Data akan memberi tahu).</li>
     </ul>
     <h4>Soal "Dibekukan" per Batch</h4>
-    <p>Saat peserta pertama suatu <b>jabatan + batch</b> menekan Mulai, soal aktif "difoto" ke sheet <b>Arsip Soal Sesi</b>. Seluruh batch itu memakai foto tersebut.</p>
+    <p>Saat peserta pertama suatu <b>jabatan + batch</b> menekan Mulai, soal aktif diarsipkan ke sheet <b>Arsip Soal Sesi</b>. Seluruh batch itu memakai foto tersebut.</p>
     <ul>
       <li><b>Menambah / mengganti soal</b> berlaku untuk <b>batch baru</b>. Agar soal terbaru muncul, buat sesi dengan nama batch baru.</li>
       <li><b>Memperbaiki kunci yang salah</b> di batch berjalan: gunakan fitur ubah kunci (koreksi) — nilai seluruh peserta batch itu dihitung ulang otomatis. Atau jalankan <b>Periksa Data → Hitung Ulang Nilai</b> (1 klik).</li>
@@ -737,7 +737,7 @@
   <div class="kartu pdBag" id="pd-t-peserta"><h3>Seputar Peserta</h3>
     <p><b>HP mati / sinyal putus saat mengerjakan, apakah jawaban hilang?</b><br>Tidak. Jawaban tersimpan di HP. Buka lagi alamat website di HP yang sama. Waktu tetap berjalan sejak Mulai.</p>
     <p><b>Waktu habis tetapi halaman tertutup?</b><br>Dibuka lagi dalam 10 menit setelah waktu habis: terkirim otomatis. Lebih dari itu: ditolak; admin bisa memperpanjang batas kirim atau Izinkan Ulang.</p>
-    <p><b>Halaman karyawan "macet" karena sesinya sudah dihapus?</b><br>Tekan <b>Mulai dari awal</b> (versi terbaru). Cara darurat: buka website di mode Incognito atau hapus data situs di browser.</p>
+    <p><b>Halaman karyawan "macet" karena sesinya sudah dihapus?</b><br>Tekan <b>Mulai dari Awal</b> (versi terbaru). Cara darurat: buka website di mode Incognito atau hapus data situs di browser.</p>
     <p><b>Peserta memakai kode area lain?</b><br>Tidak perlu diubah. Hasil tetap masuk laporan area tokonya (tanda "Nyasar" hanya informasi).</p>
     <p><b>Peserta ingin mengulang karena kendala teknis?</b><br>Admin menekan <b>Izinkan Ulang</b> di Kelola sesi; peserta masuk lagi dengan kode dan NIP yang sama.</p>
     <p><b>Kuota sesi penuh padahal ada peserta lain?</b><br>Naikkan kuota di Kelola sesi.</p>
@@ -787,13 +787,13 @@
   <section class="halaman" id="hPeriksa">
     <div class="kartu">
       <h2>Periksa Data Di Google Sheets</h2>
-      <p class="kecil">Mengecek sheet Bank Soal, Paket Soal, Toko, Sesi, Pengaturan Jabatan, dan Pengguna. Jalankan setiap kali selesai mengedit Google Sheets dan sebelum membuka sesi.</p>
+      <p class="kecil">Memeriksa sheet Bank Soal, Toko, Sesi, Pengaturan Jabatan, Pengguna, serta kecocokan jawaban dan nilai. Jalankan setelah mengedit Google Sheets dan sebelum sesi dibuka.</p>
       <button class="utama" id="btnPeriksa">Periksa Sekarang</button>
       <div id="hasilPeriksa" style="margin-top:14px"></div>
     </div>
     <div class="kartu">
       <h2>Tanda Tangan Verifikator (Akun Saya)</h2>
-      <p class="kecil">Dipakai di Bagian 3 CAR saat Anda memverifikasi. Gambar langsung di kotak (mouse / jari), atau unggah foto tanda tangan, lalu simpan. Cukup sekali.</p>
+      <p class="kecil">Digunakan pada Bagian 3 CAR. Gambar di kotak atau unggah foto tanda tangan, lalu simpan. Cukup dilakukan sekali.</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
         <div><canvas id="ttdKanvas" width="480" height="160" style="border:1px dashed #9ca3af;border-radius:8px;background:#fff;width:100%;max-width:480px;touch-action:none;cursor:crosshair"></canvas>
           <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="kecil" onclick="bersihTtd()">Bersihkan</button>
@@ -801,11 +801,11 @@
             <button class="kecil utama" onclick="simpanTtd()">Simpan Tanda Tangan</button></div></div>
         <div><div class="kecil" style="margin-bottom:4px">Tersimpan saat ini:</div><div id="ttdSekarang" class="kotakTtd"></div></div>
       </div>
-      <p class="kecil" style="margin-top:10px">Batas penyelesaian CAR dihitung Senin–Jumat dan melewati tanggal di sheet <b>"Hari Libur"</b> (file Pengaturan; isi kolom Tanggal &amp; Keterangan setahun sekali).</p>
+      <p class="kecil" style="margin-top:10px">Batas penyelesaian CAR dihitung dalam hari kerja (Senin–Jumat) di luar tanggal pada sheet <b>Hari Libur</b>. Perbarui sheet tersebut setiap awal tahun.</p>
     </div>
     <div class="kartu">
       <h2>Uji Beban (Simulasi Banyak Peserta)</h2>
-      <p class="kecil">Mengirim peserta palsu <b>bersamaan</b> dari browser ini ke website: cek kode → mulai → kirim jawaban → kirim anonim, dengan pengulangan otomatis seperti halaman peserta asli. Memakai sesi khusus <b>UJIBEBAN</b> (batch "UJI BEBAN", Kasir). Biarkan tab ini terbuka sampai selesai. Setelahnya hapus datanya lewat kotak <b>Bersihkan data uji coba</b> di bawah.</p>
+      <p class="kecil">Mensimulasikan banyak peserta yang mengerjakan bersamaan (cek kode, mulai, kirim jawaban, kirim anonim) pada sesi khusus <b>UJIBEBAN</b> (batch UJI BEBAN, Kasir). Biarkan halaman terbuka hingga selesai, lalu hapus datanya melalui <b>Bersihkan Data Uji Coba</b>.</p>
       <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
         <div><label class="judul">Jumlah Peserta Bersamaan</label><input type="number" id="ubJumlah" value="50" min="1" max="500" style="width:140px"></div>
         <button class="utama" id="ubMulai">Mulai Uji Beban</button>
@@ -815,7 +815,7 @@
     </div>
     <div class="kartu">
       <h2>Bersihkan Data Uji Coba</h2>
-      <p class="kecil">Menghapus data satu batch (untuk satu jabatan atau semua jabatan): sesi, foto soal, peserta, jawaban, dan jawaban anonim. Gunakan untuk data uji coba atau data CONTOH sebelum batch resmi dimulai. <b>Tidak bisa dibatalkan.</b></p>
+      <p class="kecil">Menghapus seluruh data satu batch (sesi, arsip soal, peserta, jawaban, dan jawaban anonim) untuk satu atau semua jabatan. Khusus data uji coba. <b>Tidak dapat dibatalkan.</b></p>
       <div class="grid2">
         <div><label class="judul">Batch</label><select id="hBatch"></select></div>
         <div><label class="judul">Jabatan</label><select id="hJabatan"><option value="">Semua Jabatan Di Batch Ini</option></select></div>
@@ -972,7 +972,7 @@ async function bukaPanel(id) {
   const p = $('panelSesi'); p.dataset.id = id;
   p.innerHTML = `<div class="kartu">
     <div class="atas" style="margin:0"><h2 style="margin:0">Kelola ${esc(s.id)} · ${esc(s.jabatan)} · ${esc(s.area)}</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="kecil utama" onclick="bukaTayang(['${s.id}'])">🖥 Mode Tayang Sesi Ini</button><button class="kecil" onclick="tutupPanel()">✕ Tutup</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="kecil utama" onclick="bukaTayang(['${s.id}'])">Mode Tayang Sesi Ini</button><button class="kecil" onclick="tutupPanel()">✕ Tutup</button></div></div>
     <div class="grid2">
       <div><label class="judul">Batch</label><input type="text" id="eBatch" value="${esc(s.batch)}" list="dlBatch"></div>
       <div><label class="judul">Kode Akses</label><input type="text" id="eKode" value="${esc(s.kode)}"></div>
@@ -1075,12 +1075,12 @@ function gambarKode() {
   Object.keys(BKODE).forEach(k => { if (!b.some(x => x.kunci === k)) delete BKODE[k]; });
   b.forEach(x => { if (!BKODE[x.kunci]) BKODE[x.kunci] = kodeAcak(jab, x.kunci === '*' ? 'ALL' : x.area, terpakaiKode(x.kunci)); });
   $('bKetKode').innerHTML = satuKode()
-    ? `<b>${esc(jab)}</b>: satu kode untuk semua area terpilih (tanpa bagian anonim). Area peserta tetap terbaca dari kode toko. Setiap sesi selalu punya kode sendiri.`
+    ? `<b>${esc(jab)}</b>: satu kode untuk semua area terpilih. Area peserta ditentukan dari kode toko.`
     : `<b>${esc(jab)}</b>: satu kode per area (untuk mengenali area jawaban anonim). Dibuat otomatis, boleh diketik ulang.`;
   $('bKode').innerHTML = b.length ? b.map(x => `<div class="barisKode"><span>${esc(x.label)}</span>
       <input type="text" class="kodeArea" data-kunci="${esc(x.kunci)}" value="${esc(BKODE[x.kunci])}" aria-label="Kode akses ${esc(x.label)}">
       <button type="button" class="ikon" aria-label="Buat ulang kode ${esc(x.label)}" onclick="ulangKode('${esc(x.kunci)}')">↻</button></div>`).join('')
-    : '<div class="kecil" style="padding:8px 0">Pilih area dulu.</div>';
+    : '<div class="kecil" style="padding:8px 0">Pilih area terlebih dahulu.</div>';
   document.querySelectorAll('.kodeArea').forEach(i => i.oninput = () => { BKODE[i.dataset.kunci] = i.value.trim().toUpperCase(); });
   $('btnSimpanSesi').textContent = b.length > 1 ? `Buat ${b.length} sesi` : 'Buat sesi';
   $('btnSimpanSesi').disabled = !b.length;
@@ -1111,10 +1111,10 @@ function aturJamTutup() {
 }
 function ketJadwal() {
   const m = keMenit($('bMulai').value);
-  $('bKetJam').textContent = JAM_MANUAL ? 'Jam tutup diubah manual.' : 'Jam tutup otomatis 16.00 (bila jam mulai terlalu sore: jam mulai + 1 jam). Boleh diubah.';
+  $('bKetJam').textContent = JAM_MANUAL ? 'Jam tutup diubah manual.' : 'Jam tutup otomatis 16.00, atau jam mulai + 1 jam bila jam mulai terlalu sore. Dapat diubah.';
   $('bKetStatus').innerHTML = m != null && $('bTanggal').value
-    ? `Sesi dibuat sebagai <b>Draf</b> dan <b>otomatis dibuka ${keJam(Math.max(0, m - 30))} WIB</b> (30 menit sebelum jam mulai). Bisa juga dibuka manual dari Beranda.`
-    : 'Sesi dibuat sebagai <b>Draf</b>. Isi tanggal & jam mulai agar terbuka otomatis, atau buka manual dari Beranda.';
+    ? `Sesi disimpan sebagai <b>Draf</b> dan dibuka otomatis pukul <b>${keJam(Math.max(0, m - 30))} WIB</b> (30 menit sebelum jam mulai).`
+    : 'Sesi disimpan sebagai <b>Draf</b>. Isi tanggal dan jam mulai agar sesi dibuka otomatis.';
   $('bRingkasLain').textContent = `Pengaturan lain · durasi ${$('bDurasi').value || 45} menit · kuota ${$('bKuota').value || 500}`;
 }
 ['bMulai', 'bDurasi'].forEach(id => $(id).addEventListener('input', () => { aturJamTutup(); ketJadwal(); }));
@@ -1132,7 +1132,7 @@ function terapkanForm(j) {
   $('bJabatan').innerHTML = j.jabatan.map(x => `<option>${esc(x.nama)}</option>`).join('');
   $('dlBatch').innerHTML = j.batch.map(b => `<option value="${esc(b)}">`).join('');
   $('bArea').innerHTML = j.area.length ? j.area.map(a => `<label><input type="checkbox" value="${esc(a)}" ${tercentang.includes(a) ? 'checked' : ''}> ${esc(a)}</label>`).join('')
-    : '<div class="kecil">Belum ada area. Isi dulu sheet Toko di Google Sheets.</div>';
+    : '<div class="kecil">Belum ada area. Lengkapi sheet Toko di Google Sheets.</div>';
   if (jabB) $('bJabatan').value = jabB;
   labelArea(); infoSoalBuat();
 }
@@ -1177,7 +1177,7 @@ $('btnPeriksa').onclick = async () => {
 };
 
 async function hitungUlangNilai(jab, batch, n) {
-  if (!confirm(`Hitung ulang nilai ${jab} · ${batch}?\n\nSemua peserta (Sumber Website) dinilai ulang memakai kunci jawaban yang ada di foto soal batch ini saat ini. ${n} peserta yang nilainya tidak cocok akan berubah, status Lulus/Tidak Lulus bisa ikut berubah.\n\nCAR yang sudah dibuat tidak ikut berubah.`)) return;
+  if (!confirm(`Hitung ulang nilai ${jab} · ${batch}?\n\nSemua peserta (Sumber Website) dinilai ulang memakai kunci jawaban yang ada di arsip soal batch ini saat ini. ${n} peserta yang nilainya tidak cocok akan berubah, status Lulus/Tidak Lulus bisa ikut berubah.\n\nCAR yang sudah dibuat tidak ikut berubah.`)) return;
   const j = await api('adm_hitungUlang', { jabatan: jab, batch });
   if (!j.ok) { alert(j.pesan); return; }
   alert(`Selesai. ${j.peserta} peserta dihitung ulang · ${j.berubah} status lulus berubah (jadi lulus ${j.jadiLulus}, jadi tidak lulus ${j.jadiTidak}).` +
@@ -1329,7 +1329,7 @@ function gambarRingkas(f) {
     <div class="duaKolom">
       <div class="kartu">
         <div class="kepalaKartu"><h3 style="margin:0">Sebaran Nilai</h3>${tombolSalin('tbSebaran')}</div>
-        <div class="kecil" style="margin-bottom:10px">Jumlah peserta per kelompok nilai. Hijau = lulus.</div>
+        <div class="kecil" style="margin-bottom:10px">Jumlah peserta per rentang nilai. Hijau: lulus.</div>
         <div class="grafikBatang">${r.sebaran.map(b => `<div class="kolomBatang"><b>${b.n}</b><div style="height:${Math.round(b.n / maks * 160)}px;background:${b.lulus ? 'var(--hijau)' : 'var(--biru)'}"></div></div>`).join('')}</div>
         <div class="labelBatang">${r.sebaran.map(b => `<div>${b.label}</div>`).join('')}</div>
         <table id="tbSebaran" style="display:none"><tr><th>Kelompok Nilai</th><th>Jumlah</th></tr>${r.sebaran.map(b => `<tr><td>${b.label}</td><td>${b.n}</td></tr>`).join('')}</table>
@@ -1352,14 +1352,14 @@ function kartuA(lbl, besar, subs, warna) {
 function pitaKurang(f) {
   const id = new Set(f.p.map(x => x.id)), k = (LAP.jawabanKurang || []).filter(x => id.has(x.id));
   if (!k.length) return '';
-  return `<div class="peringatan">⚠ <b>${k.length} peserta</b> tidak punya data jawaban lengkap. Nilai mereka tetap tersimpan, tetapi tidak ikut dihitung di Analisis Soal dan dilewati saat koreksi kunci.
+  return `<div class="peringatan"><b>${k.length} peserta</b> memiliki data jawaban yang tidak lengkap. Nilainya tetap tersimpan, tetapi tidak dihitung dalam Analisis Soal dan koreksi kunci.
     <details style="margin-top:4px"><summary style="cursor:pointer">Lihat Daftar</summary><div style="margin-top:4px">${k.slice(0, 50).map(x => `${esc(x.nama)} (${esc(x.nip)}, ${esc(x.area)}) – ${x.ada}/${x.perlu} jawaban`).join('<br>')}${k.length > 50 ? '<br>…' : ''}</div></details>
-    <div style="margin-top:4px">Pulihkan sheet Jawaban lewat <b>File → Riwayat versi</b> di Google Sheets, lalu cek menu Periksa Data.</div></div>`;
+    <div style="margin-top:4px">Pulihkan sheet Jawaban melalui <b>File → Riwayat versi</b> di Google Sheets, lalu jalankan Periksa Data.</div></div>`;
 }
 function kartuTop(f) {
   const top = topSalah(hitungAnalisis(f.p).filter(a => !a.likert));
   return `<div class="kartu" style="margin-top:14px"><h3 style="margin:0 0 4px">${judulTop(top)}</h3>
-      <div class="kecil" style="margin-bottom:12px">Persentase = berapa persen peserta yang menjawab salah soal itu (benar sebagian dihitung salah).</div>
+      <div class="kecil" style="margin-bottom:12px">Persentase peserta yang menjawab salah. Jawaban benar sebagian dihitung salah.</div>
       ${top.map(a => `<div class="kartuSalah"><div class="angkaSalah"><b>${fmt(a.persen, 0)}%</b><span>${a.salah} dari ${a.n} salah</span></div>
         <div><div><b>${esc(a.s.topik || 'Soal ' + (a.i + 1))}</b> <span class="kecil">· Soal ${a.i + 1}</span></div>
         <div>${esc(a.s.penjelasan || 'Jawaban yang benar: ' + a.kunciTeks)}</div>
@@ -1379,7 +1379,7 @@ function gambarRapot(f) {
   const p = barisRapot(f);
   $('tRapot').innerHTML = `<div class="kartu">
     <div class="kepalaKartu">
-      <div><h3 style="margin:0">Rapot Peserta</h3><div class="kecil">Klik nama untuk melihat jawaban per soal & riwayat. ${p.length} dari ${f.p.length} peserta.</div></div>
+      <div><h3 style="margin:0">Rapot Peserta</h3><div class="kecil">${p.length} dari ${f.p.length} peserta. Klik nama untuk melihat rincian jawaban.</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <label class="kecil">Status <select id="rStatus" style="width:auto"><option value="">Semua</option><option>Reguler</option><option>Trainee</option></select></label>
         <label class="kecil">Hasil <select id="rHasil" style="width:auto"><option value="">Semua</option><option>Lulus</option><option value="Tidak Lulus">Tidak Lulus</option></select></label>
@@ -1427,7 +1427,7 @@ function gambarAnalisis(f) {
   $('tAnalisis').innerHTML = `${pitaKurang(f)}
     <div class="kartu"><div class="kepalaKartu"><h3 style="margin:0">Persentase Salah Per Soal</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="kecil" onclick="lipatSemuaAn(true)">Buka Semua</button><button class="kecil" onclick="lipatSemuaAn(false)">Tutup Semua</button>${tombolSalin('tbSoal')}</div></div>
-      <div class="kecil" style="margin-bottom:6px">Klik baris untuk melihat teks soal, jawaban benar, dan jawaban salah terbanyak.</div>
+      <div class="kecil" style="margin-bottom:6px">Klik baris untuk melihat soal, kunci, dan jawaban salah terbanyak.</div>
       ${dn.map(a => { const buka = BUKA_SEMUA_AN !== BUKA_AN.has(a.i);
         return `<div class="barisAn ${buka ? 'terbuka' : ''}"><div class="lipat" onclick="lipatAn(${a.i})" role="button" aria-expanded="${buka}"><span class="panah">▸</span><span class="no">${a.i + 1}</span><span class="tp">${esc(a.s.topik || '—')}</span>
           ${a.anulir ? '<span class="lencana l-Draf">Dianulir</span>' : `<div class="trek merah"><div style="width:${a.persen}%"></div></div><span class="pr">${fmt(a.persen, 0)}%</span>`}</div>
@@ -1544,7 +1544,7 @@ function badanUraian(k) {
     ${kosong.length ? `<details style="border:1px solid #e3efe6;border-radius:8px;background:#f7fbf8;margin-top:10px"><summary style="padding:8px 12px;cursor:pointer;color:#1e6b3c"><b>Tidak ada kendala / sudah sesuai (${kosong.length} jawaban)</b> <span class="kecil">urut dari terbanyak · klik untuk membuka</span></summary>
       <div style="padding:0 12px 10px">
         <div style="display:flex;flex-wrap:wrap;gap:6px">${grupKosong.filter(g => g.t.split(/\s+/).length <= 6).map(g => `<span title="${esc(g.no.length > 20 ? g.no.slice(0, 20).map(n => '#' + n).join(', ') + ' …' : g.no.map(n => '#' + n).join(', '))}" style="background:#fff;border:1px solid #d9e8dd;padding:3px 9px;border-radius:8px;font-size:13px">${esc(g.t)} <b>${g.no.length}</b></span>`).join('')}</div>
-        ${grupKosong.some(g => g.t.split(/\s+/).length > 6) ? `<div class="kecil" style="margin:8px 0 4px">Kalimat lebih panjang yang isinya menyatakan sudah sesuai (periksa sekilas):</div>
+        ${grupKosong.some(g => g.t.split(/\s+/).length > 6) ? `<div class="kecil" style="margin:8px 0 4px">Jawaban panjang yang menyatakan sudah sesuai (mohon diperiksa):</div>
         <div style="max-height:260px;overflow:auto;background:#fff;border:1px solid #d9e8dd;border-radius:8px">${grupKosong.filter(g => g.t.split(/\s+/).length > 6).map(g => `<div style="padding:6px 10px;border-bottom:1px solid #eef3ef;font-size:13px"><span class="kecil">${ringkasNo(g.no)}</span> ${esc(g.t)} <span class="kecil">· ${esc(teksArea(g.area))}</span></div>`).join('')}</div>` : ''}
       </div></details>` : ''}`;
 }
@@ -1737,12 +1737,12 @@ function prosesTempelAI() {
   b.forEach(x => { x.semua = /^semua( area)?$/i.test(x.area); x.cocok = x.semua ? '' : x.area ? cocokArea(x.area) : (f.a || ''); x.cek = !!x.cocok && !sudah.has(x.cocok); });
   TEMPEL = b;
   const tt = b.reduce((t, x) => t + x.temuan.length, 0), tr = b.reduce((t, x) => t + x.rekomendasi.length, 0);
-  $('tpHasil').innerHTML = `<div class="berhasil" style="margin:0 0 8px">Terbaca <b>${b.length} area</b>, ${tt} baris temuan, ${tr} baris rekomendasi. Area yang sudah punya temuan tidak dicentang agar tidak tertimpa tanpa sengaja.</div>
+  $('tpHasil').innerHTML = `<div class="berhasil" style="margin:0 0 8px">Terbaca <b>${b.length} area</b>, ${tt} baris temuan, ${tr} baris rekomendasi. Area yang sudah memiliki temuan tidak dicentang agar tidak tertimpa.</div>
     <div class="geser" style="max-height:300px;overflow:auto"><table class="kecilTabel"><tr><th style="width:30px"></th><th>Area</th><th>Temuan</th><th>Rekomendasi</th><th>Keterangan</th></tr>
     ${b.map((x, i) => `<tr><td><input type="checkbox" data-tp="${i}" ${x.cek ? 'checked' : ''} ${x.cocok && !x.semua ? '' : 'disabled'}></td>
       <td>${x.semua ? 'Semua area' : x.cocok ? esc(x.cocok) : `<span class="salah" style="margin:0">${esc(x.area || '(tanpa judul area)')}</span>`}</td><td>${x.temuan.length}</td><td>${x.rekomendasi.length}</td>
       <td class="kecil" style="white-space:normal">${x.semua ? 'Untuk Temuan Semua area: pilih saringan Area Semua, lalu tekan Isi Form.' : !x.cocok ? `Nama area tidak dikenal. Pilih: <select data-tpa="${i}" class="kecil" style="width:auto"><option value="">—</option>${daftarArea.map(a => `<option>${esc(a)}</option>`).join('')}</select>`
-        : sudah.has(x.cocok) ? '<span style="color:#b45309">Sudah punya temuan tersimpan. Centang bila ingin diganti.</span>' : 'Belum ada temuan tersimpan'}</td></tr>`).join('')}</table></div>`;
+        : sudah.has(x.cocok) ? '<span style="color:#b45309">Sudah memiliki temuan. Centang untuk mengganti.</span>' : 'Belum memiliki temuan'}</td></tr>`).join('')}</table></div>`;
   document.querySelectorAll('[data-tpa]').forEach(el => el.onchange = () => { const x = TEMPEL[+el.dataset.tpa]; x.cocok = el.value; const c = document.querySelector(`[data-tp="${el.dataset.tpa}"]`); c.disabled = !el.value; c.checked = !!el.value && !sudah.has(el.value); });
   const isiIni = f.a && !f.m && b.find(x => x.cocok === f.a) ? `<button onclick="tempelKeForm()">Isi Form Area ${esc(f.a)} Saja</button>`
     : (!f.a && !f.m && b.find(x => x.semua || (b.length === 1 && !x.area)) ? '<button onclick="tempelKeForm()">Isi Form Semua Area</button>' : '');
@@ -1766,7 +1766,7 @@ async function simpanTempelAI() {
     daftar: pilih.map(x => ({ area: x.cocok, am: '', temuan: urutResp(x.temuan), rekomendasi: urutResp(x.rekomendasi) })) });
   if (!j.ok) { alert(j.pesan); return; }
   LAP.temuan = j.temuan; TEMUAN_EDIT = null; tutupTempelAI();
-  TEMUAN_PESAN = `Temuan ${pilih.length} area tersimpan (${pilih.map(x => x.cocok).join(', ')}). Jangan lupa susun ulang Temuan Semua area.`;
+  TEMUAN_PESAN = `Temuan ${pilih.length} area tersimpan (${pilih.map(x => x.cocok).join(', ')}). Susun ulang Temuan Semua area.`;
   gambarSuara(saring());
 }
 
@@ -1816,8 +1816,8 @@ function pengingatSemuaArea() {
   const per = temuanArea(), semua = (LAP.temuan || []).filter(x => !x.area && !x.am);
   if (!per.length) return '';
   const tPer = per.reduce((m, x) => x.waktu > m ? x.waktu : m, ''), tSemua = semua.reduce((m, x) => x.waktu > m ? x.waktu : m, '');
-  if (!semua.length) return `<div class="peringatan" style="margin:8px 0">Temuan Semua area belum dibuat. Tekan <b>Susun dari Temuan per Area</b>.</div>`;
-  if (tPer > tSemua) return `<div class="peringatan" style="margin:8px 0">Temuan per area berubah sejak Semua area disusun (${esc(tSemua)}). Tekan <b>Susun dari Temuan per Area</b> untuk memperbarui.</div>`;
+  if (!semua.length) return `<div class="peringatan" style="margin:8px 0">Temuan Semua area belum disusun. Tekan <b>Susun dari Temuan per Area</b>.</div>`;
+  if (tPer > tSemua) return `<div class="peringatan" style="margin:8px 0">Terdapat perubahan temuan per area sejak ${esc(tSemua)}. Tekan <b>Susun dari Temuan per Area</b> untuk memperbarui.</div>`;
   return '';
 }
 let TEMUAN_EDIT = null;   // { kunci, temuan:[], rekomendasi:[] } yang sedang diedit admin
@@ -1843,7 +1843,7 @@ function gambarSuara(f) {
     $('tSuara').innerHTML = `<div class="kartu"><div class="kepalaKartu"><div><h3 style="margin:0">Temuan & Rekomendasi · ${lingkup}</h3>
       ${ada.waktu ? `<div class="kecil">Diisi oleh ${esc(ada.oleh)} · ${esc(ada.waktu)}</div>` : ''}</div></div>
       ${ada.temuan.length || ada.rekomendasi.length ? tabelTemuanBaca('Temuan', ada.temuan, 'tbTemuan') + tabelTemuanBaca('Rekomendasi', ada.rekomendasi, 'tbRekom')
-        : '<div class="kosongTemuan">Temuan & rekomendasi untuk pilihan ini belum tersedia.</div>'}</div>`;
+        : '<div class="kosongTemuan">Temuan dan rekomendasi untuk pilihan ini belum tersedia.</div>'}</div>`;
     return;
   }
   // Mode baca (seperti tampilan pemantau) kecuali admin sedang mengedit pilihan ini
@@ -1866,7 +1866,7 @@ function gambarSuara(f) {
   if (LAP.adaAnonim) {
     const batasOn = !$('cekMin5') || $('cekMin5').checked;
     let isi;
-    if (batasOn && f.n.length < 5) isi = `<div class="kecil">Jawaban untuk pilihan ini baru ${f.n.length}. Ditampilkan bila minimal 5 jawaban, agar penulisnya tidak mudah ditebak.</div>`;
+    if (batasOn && f.n.length < 5) isi = `<div class="kecil">Baru ${f.n.length} jawaban. Jawaban ditampilkan bila minimal 5, agar responden tidak mudah dikenali.</div>`;
     else { SUARA_F = f; SUARA_DATA = {}; isi = hitungSuara(f.n).map((h, k) => {
       let badan = '';
       if (h.jenis === 'yt') badan = `<table class="kecilTabel" id="tbS${k}"><tr><th>Jawaban</th><th>Jumlah</th><th>%</th><th>Per Area</th></tr>${[['Ya', h.ya, h.areaYa], ['Tidak', h.tidak, h.areaTidak]].sort((a, b) => b[1] - a[1]).map(([lb, c, ar]) => `<tr><td>${lb}</td><td>${c}</td><td>${fmt(pct(c, h.n))}%</td><td class="kecil" style="white-space:normal">${esc(teksArea(ar))}</td></tr>`).join('')}</table>`;
@@ -1880,12 +1880,12 @@ function gambarSuara(f) {
       return `<div class="panel"><div class="kepalaKartu"><b>${k + 1}. ${esc(h.s.teks)}</b><span style="display:flex;gap:8px;align-items:center"><span class="kecil">${info}</span>${h.jenis !== 'ur' ? tombolSalin('tbS' + k) : `<button class="kecil" onclick="salinUntukAI(${k})">Salin untuk AI</button>`}</span></div>${badan}</div>`;
     }).join(''); }
     bacaan = `<div class="kartu"><div class="kepalaKartu"><div><h3 style="margin:0">Bahan bacaan: jawaban anonim (${f.n.length} responden)</h3>
-        <div class="kecil">Khusus admin, tidak terlihat oleh pemantau. Saringan per Area Manager memakai Area Manager toko responden.</div></div>
+        <div class="kecil">Hanya dapat dilihat admin. Saringan Area Manager mengikuti toko responden.</div></div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center">${batasOn && f.n.length < 5 ? '' : `<select id="modeAI" class="kecil" style="width:auto"><option value="area">Per area (untuk Temuan per area)</option><option value="gabung">Gabungan semua area</option></select><button class="kecil" onclick="salinSemuaAI()">Salin Semua untuk AI</button><button class="kecil" style="border-color:var(--hijau,#1e6b3c);color:var(--hijau,#1e6b3c)" onclick="unduhExcelAnonim()">Unduh Excel Jawaban Anonim</button>`}</div>
           ${batasOn && f.n.length < 5 ? '' : (() => { const st = statusAreaTemuan(f); return st.sudah.length ? `<label class="kecil" id="lblAIBaru"><input type="checkbox" id="aiBaru" ${st.belum.length ? 'checked' : ''}> Mode per area: hanya area yang <b>belum punya temuan</b> (${st.belum.length} area${st.belum.length ? ': ' + esc(st.belum.slice(0, 6).join(', ')) + (st.belum.length > 6 ? ', …' : '') : ''})</label>` : ''; })()}
           <label class="kecil"><input type="checkbox" id="cekMin5" ${batasOn ? 'checked' : ''}> Tampilkan hanya bila minimal 5 jawaban</label></div></div>
-        ${batasOn && f.n.length < 5 ? '' : '<div class="kecil" style="margin:-4px 0 6px">Jawaban &quot;tidak ada kendala&quot; dipisah; sisanya diurutkan dari responden terbanyak. Nomor (#) sama dengan di Excel dan teks untuk AI.</div>'}${isi}</div>`;
+        ${batasOn && f.n.length < 5 ? '' : '<div class="kecil" style="margin:-4px 0 6px">Jawaban tanpa kendala dipisahkan; jawaban lain diurutkan dari responden terbanyak. Nomor (#) sama dengan pada Excel dan teks AI.</div>'}${isi}</div>`;
   }
   const tombolAtas = [
     !edit ? `<button class="kecil ${adaIsi ? '' : 'utama'}" onclick="mulaiEditTemuan()">${adaIsi ? 'Edit' : 'Isi Manual'}</button>` : '',
@@ -1893,8 +1893,8 @@ function gambarSuara(f) {
     !f.a && !f.m && temuanArea().length ? '<button class="kecil utama" onclick="susunSemuaArea()">Susun dari Temuan per Area</button>' : ''].join('');
   const pesan = TEMUAN_PESAN; TEMUAN_PESAN = '';
   const bodiBaca = adaIsi ? tabelTemuanBaca('Temuan', ada.temuan, 'tbTemuan') + tabelTemuanBaca('Rekomendasi', ada.rekomendasi, 'tbRekom')
-    : `<div class="kosongTemuan">Belum ada temuan untuk pilihan ini. Tekan <b>${LAP.adaAnonim ? 'Tempel Hasil AI' : 'Isi Manual'}</b>${!f.a && !f.m && temuanArea().length ? ' atau <b>Susun dari Temuan per Area</b>' : ''}.</div>`;
-  const bodiEdit = !edit ? '' : `<div class="peringatan" style="margin:10px 0 0;background:#eef5fb;border-color:#c9dcef;color:#1f4e78">Mode edit. Perubahan baru tersimpan setelah menekan <b>Simpan</b>.</div>
+    : `<div class="kosongTemuan">Belum ada temuan untuk pilihan ini.</div>`;
+  const bodiEdit = !edit ? '' : `<div class="peringatan" style="margin:10px 0 0;background:#eef5fb;border-color:#c9dcef;color:#1f4e78">Mode edit. Perubahan tersimpan setelah menekan <b>Simpan</b>.</div>
       ${daftar('temuan', 'Temuan')}
       <div style="border-top:1px solid var(--garis);margin-top:16px"></div>
       ${daftar('rekomendasi', 'Rekomendasi')}
@@ -2199,7 +2199,7 @@ function isiJabatanHapus() {
 $('hBatch').onchange = isiJabatanHapus;
 $('btnHapusBatch').onclick = async () => {
   const b = $('hBatch').value; $('salahHapus').textContent = ''; $('okHapus').textContent = '';
-  if (!b) { $('salahHapus').textContent = 'Pilih batch dulu.'; return; }
+  if (!b) { $('salahHapus').textContent = 'Pilih batch terlebih dahulu.'; return; }
   if ($('hKonfirmasi').value.trim() !== b) { $('salahHapus').textContent = 'Ketik ulang nama batch persis sama untuk konfirmasi.'; return; }
   const jb = $('hJabatan').value;
   if (!confirm('Hapus data batch "' + b + '" untuk ' + (jb ? 'jabatan ' + jb + ' saja' : 'SEMUA jabatan') + '? Tindakan ini tidak bisa dibatalkan.')) return;
@@ -2227,7 +2227,7 @@ const KET_JENIS = {
 let BS = null;          // { jabatan, soal[], batch[] }
 let BSTAB = 'aktif';
 let BSEdit = null;      // ID soal yang sedang diedit (null = soal baru)
-const KORB = {};        // data foto soal + sebaran per batch: KORB[jabatan|batch]
+const KORB = {};        // data arsip soal + sebaran per batch: KORB[jabatan|batch]
 function isiJenis(bagian, pilih) {
   const d = JENIS_BAGIAN[bagian] || JENIS_BAGIAN.Evaluasi;
   $('fJenis').innerHTML = d.map(j => `<option>${j}</option>`).join('');
@@ -2287,33 +2287,33 @@ function gambarBank() {
   $('bsNAktif').textContent = '(' + aktif.length + ')'; $('bsNBank').textContent = '(' + BS.soal.length + ')';
   const b = batchBerjalan();
   $('bsInfoBatch').innerHTML = b
-    ? `<div class="infoBiru"><b>Batch berjalan: ${esc(b.batch)}</b> — memakai foto soal yang diambil saat peserta pertama menekan Mulai (${b.selesai} peserta selesai${b.proses ? ', ' + b.proses + ' sedang mengerjakan' : ''}). Mengaktifkan / menonaktifkan soal sekarang baru berlaku untuk <b>batch berikutnya</b>. Untuk memperbaiki soal di batch ini, buka ✏️ Edit soal.</div>`
-    : `<div class="infoBiru">Belum ada batch ${esc(BS.jabatan)} yang berjalan. Soal aktif akan "difoto" saat peserta pertama batch berikutnya menekan Mulai, lalu dipakai seluruh sesi di batch itu.</div>`;
+    ? `<div class="infoBiru"><b>Batch berjalan: ${esc(b.batch)}</b> (${b.selesai} selesai${b.proses ? ', ' + b.proses + ' mengerjakan' : ''}). Batch ini memakai arsip soal saat peserta pertama memulai. Perubahan status aktif berlaku untuk <b>batch berikutnya</b>; perbaikan soal batch ini melalui Edit soal.</div>`
+    : `<div class="infoBiru">Belum ada batch ${esc(BS.jabatan)} yang berjalan. Soal aktif diarsipkan saat peserta pertama batch berikutnya memulai.</div>`;
   let daftar;
   if (BSTAB === 'aktif') {
     daftar = aktif.slice().sort((a, b) => (a['Bagian'] === b['Bagian'] ? 0 : a['Bagian'] === 'Evaluasi' ? -1 : 1) || (a['Jenis'] === 'Likert') - (b['Jenis'] === 'Likert') || a['Urutan'] - b['Urutan']);
     $('bsInfo').innerHTML = `<b>${ev.length} soal aktif</b> · ${dn} dinilai${dn ? ' (bobot ' + fmt(100 / dn) + ' per soal)' : ''} · ${ev.length - dn} tidak dinilai${aktif.length - ev.length ? ' · ' + (aktif.length - ev.length) + ' soal anonim' : ''}`;
-    $('bsKet').textContent = 'Klik soal untuk melihat pilihan jawaban (hijau = benar). Urutan ini untuk laporan; peserta tetap mendapat soal acak.';
+    $('bsKet').textContent = 'Klik soal untuk melihat pilihan (hijau: kunci). Urutan ini untuk laporan; soal peserta diacak.';
     let bagianLalu = '';
     const mt = masalahTopik(aktif), gandaId = new Set(mt.ganda.flat().map(x => x['ID Soal']));
     const noDari = x => daftar.indexOf(x) + 1;
-    const peringatan = (mt.kosong.length || mt.ganda.length) ? `<div class="peringatan" style="margin:10px 0 0">⚠ ${mt.kosong.length ? mt.kosong.length + ' Soal Belum Punya Topik (No. ' + mt.kosong.map(noDari).join(', ') + ')' : ''}${mt.kosong.length && mt.ganda.length ? ' · ' : ''}${mt.ganda.map(d => 'Topik "' + esc(d[0]['Topik']) + '" Dipakai ' + d.length + ' Soal (No. ' + d.map(noDari).join(', ') + ')').join(' · ')}. Topik Dipakai Sebagai Klausul Di CAR.</div>` : '';
+    const peringatan = (mt.kosong.length || mt.ganda.length) ? `<div class="peringatan" style="margin:10px 0 0">${mt.kosong.length ? mt.kosong.length + ' Soal Belum Punya Topik (No. ' + mt.kosong.map(noDari).join(', ') + ')' : ''}${mt.kosong.length && mt.ganda.length ? ' · ' : ''}${mt.ganda.map(d => 'Topik "' + esc(d[0]['Topik']) + '" Dipakai ' + d.length + ' Soal (No. ' + d.map(noDari).join(', ') + ')').join(' · ')}. Topik Dipakai Sebagai Klausul Di CAR.</div>` : '';
     $('bsDaftar').innerHTML = `<div style="display:flex;gap:6px;justify-content:flex-end;padding-top:10px"><button class="kecil" onclick="lipatSemuaSoal(true)">Buka Semua</button><button class="kecil" onclick="lipatSemuaSoal(false)">Tutup Semua</button></div>` + peringatan + (daftar.map((s, i) => {
       const judul = s['Bagian'] !== bagianLalu ? (bagianLalu = s['Bagian'], s['Bagian'] === 'Anonim' ? '<div class="pemisahSoal">Bagian Anonim</div>' : '') : '';
       const id = s['ID Soal'], buka = BUKA_SEMUA_SOAL !== BUKA_SOAL.has(id), ops = opsiSoal(s);
-      const topik = s['Topik'] ? esc(s['Topik']) : (perluTopik(s) ? '<span style="color:var(--merah)">⚠ Topik Kosong</span>' : '');
+      const topik = s['Topik'] ? esc(s['Topik']) : (perluTopik(s) ? '<span style="color:var(--merah)">Topik Kosong</span>' : '');
       return judul + `<div class="barisSoal ${buka ? 'terbuka' : ''}"><div class="noSoal">${i + 1}</div>
-        <div><div class="lipat" onclick="lipatSoal('${esc(id)}')" role="button" aria-expanded="${buka}">${ops ? '<span class="panah">▸</span> ' : ''}<span class="kecil">${topik}${gandaId.has(id) ? ' <span style="color:var(--merah)">⚠ Topik Ganda</span>' : ''}</span>
+        <div><div class="lipat" onclick="lipatSoal('${esc(id)}')" role="button" aria-expanded="${buka}">${ops ? '<span class="panah">▸</span> ' : ''}<span class="kecil">${topik}${gandaId.has(id) ? ' <span style="color:var(--merah)">Topik Ganda</span>' : ''}</span>
           <div class="teksSoal">${esc(s['Pertanyaan'])} <span class="kecil">${esc(ketSoal(s))}</span></div></div>
           ${buka && ops ? `<div class="opsiSoal">${ops}</div>` : ''}</div>
         <div style="display:flex;gap:6px"><button class="ikon" aria-label="Edit soal" title="Edit" onclick="bukaFormSoal('${esc(id)}')">${ikonEdit}</button>
           <button class="ikon bahaya" aria-label="Nonaktifkan soal" title="Nonaktifkan (tetap tersimpan di Bank soal)" onclick="aturAktif(['${esc(id)}'], false)">–</button></div></div>`;
-    }).join('') || '<div class="kecil" style="padding:14px 0">Belum ada soal aktif. Buka tab Bank Soal untuk mengaktifkan, atau tekan "+ Soal Baru".</div>');
+    }).join('') || '<div class="kecil" style="padding:14px 0">Belum ada soal aktif. Aktifkan soal di tab Bank Soal atau tambahkan soal baru.</div>');
   } else {
     const q = $('bsCari').value.trim().toLowerCase(), f = $('bsSaring').value;
     daftar = BS.soal.filter(s => (!f || s['Aktif'] === f) && (!q || (s['Pertanyaan'] + ' ' + s['Topik']).toLowerCase().includes(q)));
     $('bsInfo').innerHTML = `<b>${BS.soal.length} soal</b> di bank ${esc(BS.jabatan)} · <span style="color:var(--hijau);font-weight:600">${aktif.length} aktif</span> · ${BS.soal.length - aktif.length} tidak aktif${daftar.length !== BS.soal.length ? ' · ditampilkan ' + daftar.length : ''}`;
-    $('bsKet').textContent = 'Geser sakelar untuk mengaktifkan / menonaktifkan (tersimpan otomatis).';
+    $('bsKet').textContent = 'Geser sakelar untuk mengaktifkan atau menonaktifkan soal (tersimpan otomatis).';
     $('bsDaftar').innerHTML = daftar.map(s => `<div class="barisBank">
         <div><div>${esc(s['Pertanyaan'])} <span class="kecil">${esc(ketSoal(s))}</span></div><div class="kecil">${esc(s['Topik'] || '')}</div></div>
         <label class="sakelar"><input type="checkbox" ${s['Aktif'] === 'Ya' ? 'checked' : ''} onchange="aturAktif(['${esc(s['ID Soal'])}'], this.checked)"><span class="trekSakelar"></span><span class="kecil">${s['Aktif'] === 'Ya' ? 'Aktif' : 'Tidak aktif'}</span></label>
@@ -2373,7 +2373,7 @@ function aturTampilanForm() {
 ['fJenis', 'fDinilai'].forEach(id => $(id).addEventListener('change', aturTampilanForm));
 $('fBagian').onchange = () => { isiJenis($('fBagian').value, $('fJenis').value); aturTampilanForm(); };
 
-// Batch yang foto soalnya memuat soal ini
+// Batch yang arsip soalnya memuat soal ini
 let FB = null;   // { batch, info, soalBatch (versi foto), jumlahPeserta }
 async function siapkanBatchForm(id) {
   $('fBatch').innerHTML = ''; $('fPilihBatch').innerHTML = ''; FB = null;
@@ -2405,17 +2405,17 @@ function gambarBatchForm() {
   const b = FB.info, terkunci = b.selesai > 0;
   $('fBatch').innerHTML = `<div class="kotakBatch">
     <b>Soal ini ${b.berjalan ? 'sedang dipakai batch berjalan' : 'dipakai batch'} ${esc(b.batch)} (${b.selesai} peserta selesai).</b>
-    <div>Perubahan di atas otomatis berlaku untuk bank soal / batch berikutnya. Untuk batch ${esc(b.batch)}, pilih tindakan:</div>
+    <div>Perubahan berlaku untuk batch berikutnya. Tindakan untuk batch ${esc(b.batch)}:</div>
     <label><input type="radio" name="fTindakan" value="tidak" checked> <span>Jangan ubah batch ini (hanya untuk batch berikutnya)</span></label>
     <label><input type="radio" name="fTindakan" value="kunci"> <span><b>Ubah kunci & hitung ulang nilai</b> semua peserta batch ini</span></label>
     <label><input type="radio" name="fTindakan" value="teks"> <span><b>Perbaiki salah ketik</b> pada pertanyaan / pilihan (nilai tidak berubah, tercatat siapa &amp; kapan)</span></label>
     <label><input type="radio" name="fTindakan" value="anulir"> <span><b>Anulir</b> — tidak dinilai di batch ini, bobot dibagi ke soal lain; di laporan ditandai "Dianulir"</span></label>
     ${FB.soalBatch.dinilai ? '' : '<div class="kecil">Status di batch ini: <b>sudah dianulir / tidak dinilai</b>. Pilih "Ubah kunci" untuk menilainya kembali.</div>'}
     <div class="garisAtas"><button type="button" class="kecil" id="fAmbilUlang" ${terkunci ? 'disabled' : ''}>↻ Ambil Ulang Soal Batch</button>
-      <span class="kecil">${terkunci ? 'Terkunci: sudah ada peserta yang mengirim jawaban. Hanya bisa dipakai bila belum ada yang selesai.' : 'Belum ada peserta yang selesai: foto soal batch bisa diambil ulang dari soal aktif terbaru (yang sedang mengerjakan diminta mulai ulang).'}</span></div>
+      <span class="kecil">${terkunci ? 'Terkunci: sudah ada peserta yang mengirim jawaban. Hanya bisa dipakai bila belum ada yang selesai.' : 'Belum ada peserta yang selesai: arsip soal batch bisa diambil ulang dari soal aktif terbaru (yang sedang mengerjakan diminta mulai ulang).'}</span></div>
   </div>`;
   if (!terkunci) $('fAmbilUlang').onclick = async () => {
-    if (!confirm(`Ambil ulang soal batch ${b.batch}?\n\nFoto soal batch dihapus dan diambil ulang dari soal AKTIF saat peserta berikutnya menekan Mulai. Peserta yang sedang mengerjakan dibatalkan dan perlu memuat ulang halaman untuk mulai lagi (waktu 45 menit dari awal).\n\nPastikan soal aktif sudah diperbaiki lebih dulu.`)) return;
+    if (!confirm(`Ambil ulang soal batch ${b.batch}?\n\nArsip soal batch dihapus dan diambil ulang dari soal aktif saat peserta berikutnya memulai. Peserta yang sedang mengerjakan dibatalkan dan harus memulai ulang.\n\nPastikan soal aktif sudah diperbaiki.`)) return;
     const j = await api('adm_ambilUlangBatch', { jabatan: BS.jabatan, batch: b.batch });
     if (!j.ok) { alert(j.pesan); return; }
     delete KORB[BS.jabatan + '|' + b.batch];
@@ -2446,7 +2446,7 @@ $('bsBaru').onclick = () => { if (BS) bukaFormSoal(null); };
 $('fBatal').onclick = $('fTutup').onclick = () => { $('bsJendela').style.display = 'none'; };
 $('fHapus').onclick = async () => {
   const s = BS.soal.find(x => x['ID Soal'] === BSEdit); if (!s) return;
-  if (!confirm(`Hapus soal ini dari bank soal secara permanen?\n\n"${s['Pertanyaan'].slice(0, 120)}"\n\nBatch yang sudah berjalan tidak terpengaruh (memakai foto soal). Bila hanya ingin tidak dipakai, cukup nonaktifkan.`)) return;
+  if (!confirm(`Hapus soal ini dari bank soal secara permanen?\n\n"${s['Pertanyaan'].slice(0, 120)}"\n\nBatch yang sudah berjalan tidak terpengaruh (memakai arsip soal). Bila hanya ingin tidak dipakai, cukup nonaktifkan.`)) return;
   const j = await api('adm_hapusSoal', { ids: [BSEdit] });
   if (!j.ok) { alert(j.pesan); return; }
   $('bsJendela').style.display = 'none'; await muatBank(); muatForm(true);
@@ -2634,7 +2634,7 @@ $('ubMulai').onclick = async () => {
   const total = ((performance.now() - mulai) / 1000).toFixed(0);
   const ringkas = `Uji beban ${n} peserta (browser), ${total} detik: ` + ST.map((x, i) => `${TAHAP[i]} ${x.ok}/${n} ok, gagal ${x.gagal}, diulang ${x.ulang}, rata2 ${x.waktu.length ? (x.waktu.reduce((a, b) => a + b, 0) / x.waktu.length).toFixed(1) : '-'} dtk`).join(' | ');
   await api('adm_ujiBeban', { tutup: true, catatan: ringkas });
-  $('ubHasil').insertAdjacentHTML('beforeend', `<p class="kecil" style="margin-top:10px">Selesai dalam <b>${total} detik</b>. Sesi uji sudah ditutup. Hasil juga tercatat di sheet Catatan Error. Jangan lupa hapus batch <b>UJI BEBAN</b> di bawah.</p>`);
+  $('ubHasil').insertAdjacentHTML('beforeend', `<p class="kecil" style="margin-top:10px">Selesai dalam <b>${total} detik</b>. Sesi uji telah ditutup dan hasil tercatat di sheet Catatan Error. Hapus batch <b>UJI BEBAN</b> setelah pengujian.</p>`);
   $('ubMulai').disabled = false;
   await muatSesi(true); isiPilihanHapus();
 };
@@ -2709,7 +2709,7 @@ function gambarDaftarCar(wadah, d, opsi) {
           <td style="white-space:nowrap">${tglPendek(c.terbit)}</td><td style="white-space:nowrap">${tglPendek(c.batas)}${c.sisa != null && c.status === 'Menunggu Tindakan' ? `<div class="kecil">Sisa ${c.sisa} Hari Kerja</div>` : ''}</td>
           <td>${lencanaCar(c, CARS.hariIni)}</td><td style="text-align:right;white-space:nowrap"><button class="kecil" onclick="bukaCar('${esc(c.no)}','${wadah}')">Buka</button>${adminUtama() ? ` <button class="kecil bahaya" title="Hapus CAR" aria-label="Hapus CAR ${esc(c.no)}" onclick="hapusCar('${esc(c.no)}','${wadah}')">Hapus</button>` : ''}</td></tr>`).join('')}</table></div>`
         : `<div class="kecil" style="padding:8px 0">${opsi.kosong}</div>`}
-      <div class="kecil" style="margin-top:10px">CAR dibuat oleh admin per Area Manager dan area (Laporan → tab CAR → + Buat CAR). Satu area hanya masuk satu CAR per batch. Batas penyelesaian = 14 hari kerja (Senin–Jumat, tanpa libur nasional di sheet "Hari Libur"). Bila sampai batas belum ada tindakan & bukti, CAR otomatis diperpanjang.</div></div>`;
+      <div class="kecil" style="margin-top:10px">CAR dibuat admin per Area Manager dan area melalui Laporan → CAR. Satu area hanya masuk satu CAR per batch. Batas penyelesaian 14 hari kerja; CAR tanpa tindakan hingga batas waktu diperpanjang otomatis.</div></div>`;
 }
 async function muatCarLap() {
   if (!LAP) return;
@@ -2721,7 +2721,7 @@ async function muatCarLap() {
 }
 function gambarCarLap() {
   gambarDaftarCar('tCar', CARS.lap, { judul: `Daftar CAR – ${esc(LAP.jabatan)} · ${esc(LAP.batch)}`,
-    kosong: 'Belum ada CAR untuk batch ini.' + (adminUtama() ? ' Tekan "+ Buat CAR", pilih Area Manager dan area yang sesinya sudah selesai.' : ''),
+    kosong: 'Belum ada CAR untuk batch ini.' + (adminUtama() ? ' Tekan "+ Buat CAR" untuk membuat.' : ''),
     tombolBuat: adminUtama() ? '<button class="kecil utama" onclick="bukaDialogCar()">+ Buat CAR</button>' : '' });
 }
 /* Buat CAR manual: pilih Area Manager + area */
@@ -2737,7 +2737,7 @@ async function bukaDialogCar() {
   const d = $('dlgCar');
   d.innerHTML = `<div class="kartu" style="max-width:640px;margin:8vh auto;max-height:84vh;overflow:auto">
     <h3 style="margin:0 0 4px">Buat CAR – ${esc(LAP.jabatan)} · ${esc(LAP.batch)}</h3>
-    <div class="kecil" style="margin-bottom:12px">Pilih Area Manager, lalu centang area yang dibuatkan CAR. Hanya area yang semua sesinya sudah selesai dan punya peserta tidak lulus yang bisa dipilih.</div>
+    <div class="kecil" style="margin-bottom:12px">Pilih Area Manager dan area. Hanya area dengan sesi yang telah selesai dan peserta tidak lulus yang dapat dipilih.</div>
     ${urut.length ? `<label class="judul" for="dcAm" style="margin-top:0">Area Manager</label><select id="dcAm">${urut.map(m => `<option value="${esc(m.am)}">${esc(m.am)} (${esc(ket(m))})</option>`).join('')}</select>
     <div class="judul" style="margin-top:14px">Area</div><div id="dcArea"></div><div id="dcInfo"></div>
     <div class="salah" id="dcSalah"></div>` : '<div class="kecil">Belum ada peserta selesai di batch ini.</div>'}
@@ -2759,7 +2759,7 @@ function infoCarBaru() {
   const pilih = [...$('dcArea').querySelectorAll('input:checked')].map(x => x.value);
   const n = m.area.filter(a => pilih.includes(a.area)).reduce((t, a) => t + a.gagal, 0);
   const sisa = m.area.filter(a => !a.siap && !a.car).map(a => a.area);
-  $('dcInfo').innerHTML = pilih.length ? `<div class="peringatan" style="margin:12px 0 0">CAR berisi <b>${n} peserta tidak lulus</b> dari <b>${pilih.map(esc).join(', ')}</b>.${sisa.length ? ` Area ${sisa.map(esc).join(', ')} bisa dibuatkan CAR tersendiri setelah sesinya selesai.` : ''}</div>` : '';
+  $('dcInfo').innerHTML = pilih.length ? `<div class="peringatan" style="margin:12px 0 0">CAR berisi <b>${n} peserta tidak lulus</b> dari <b>${pilih.map(esc).join(', ')}</b>.${sisa.length ? ` Area ${sisa.map(esc).join(', ')} dapat dibuatkan CAR setelah sesinya selesai.` : ''}</div>` : '';
   $('dcBuat').disabled = !pilih.length;
 }
 async function simpanCarBaru() {
@@ -2794,7 +2794,7 @@ function gambarCarHal() {
   const st = $('carStatus').value, jb = $('carJab').value;
   const d = CARS.hal.filter(c => (!jb || c.jabatan === jb) && (!st || c.status === st));
   const tunggu = CARS.hal.filter(c => c.status === 'Menunggu Tindakan').length;
-  $('carPita').innerHTML = !adminUtama() && tunggu ? `<div class="peringatan">📋 Anda punya <b>${tunggu} CAR menunggu tindakan</b>. Isi Bagian 2 dan unggah bukti sebelum batas penyelesaian. Bila sampai batas belum ada tindakan & bukti, CAR otomatis diperpanjang dan terbit CAR baru.</div>` : '';
+  $('carPita').innerHTML = !adminUtama() && tunggu ? `<div class="peringatan">Terdapat <b>${tunggu} CAR menunggu tindakan</b>. Isi Bagian 2 dan unggah bukti sebelum batas penyelesaian. CAR tanpa tindakan hingga batas waktu akan diperpanjang otomatis.</div>` : '';
   gambarDaftarCar('carIsi', d, { judul: adminUtama() ? 'Semua CAR' : 'CAR Saya', jabatan: true, kosong: CARS.hal.length ? 'Tidak ada CAR yang cocok dengan saringan.' : 'Belum ada CAR.' });
 }
 function tandaNavCar() {
@@ -2823,7 +2823,7 @@ function gambarDetailCar() {
     ${c.lampiran.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td style="text-align:right">${fmt(r[3])}</td><td style="white-space:normal">${esc(r[4])}</td></tr>`).join('')}</table></div>`;
   const b1 = c.bolehIsi1 ? `
       <label class="f">No CAR${roTeks(c.no)}</label>
-      <label class="f">Tanggal Terbit<input type="date" id="c1Terbit" value="${esc(c.terbit)}"><span class="kecil" style="font-weight:400">Otomatis (sesi terakhir ditutup). Bila diubah, batas penyelesaian dihitung ulang.</span></label>
+      <label class="f">Tanggal Terbit<input type="date" id="c1Terbit" value="${esc(c.terbit)}"><span class="kecil" style="font-weight:400">Tanggal pembuatan CAR. Batas penyelesaian dihitung ulang bila diubah.</span></label>
       <label class="f">Penemu<input type="text" id="c1Penemu" value="${esc(c['Penemu'])}"></label>
       <label class="f">Divisi<input type="text" id="c1Divisi" value="${esc(c['Divisi Penemu'])}"></label>
       <label class="f">Kategori Temuan<select id="c1Kategori"><option ${c.kategori !== 'Mayor' ? 'selected' : ''}>Minor</option><option ${c.kategori === 'Mayor' ? 'selected' : ''}>Mayor</option></select></label>
@@ -2834,7 +2834,7 @@ function gambarDetailCar() {
       <label class="f">Penemu${roTeks(c['Penemu'])}</label><label class="f">Divisi${roTeks(c['Divisi Penemu'])}</label>
       <label class="f">Kategori Temuan${roTeks((c.kategori === 'Mayor' ? '☑ Mayor   ☐ Minor' : '☐ Mayor   ☑ Minor'))}</label><label class="f">Jenis Ketidaksesuaian${roTeks('☑ Lain-lain: ' + c['Jenis'])}</label>
       <label class="f full">Penjelasan Ketidaksesuaian Beserta Bukti Objektif${roTeks(c['Penjelasan'])}</label>`;
-  const bukti = c.bukti.length ? c.bukti.map(b => `<span class="fileBukti"><button class="kecil" onclick="lihatBukti('${esc(b.id)}')">${b.tipe === 'application/pdf' ? '📄' : '🖼'} ${esc(b.nama)}</button>${c.bolehIsi2 ? `<button class="kecil bahaya" title="Hapus" onclick="hapusBukti('${esc(b.id)}')">✕</button>` : ''}</span>`).join('') : '<span class="kecil">Belum ada bukti.</span>';
+  const bukti = c.bukti.length ? c.bukti.map(b => `<span class="fileBukti"><button class="kecil" onclick="lihatBukti('${esc(b.id)}')">${b.tipe === 'application/pdf' ? 'PDF' : 'Foto'}: ${esc(b.nama)}</button>${c.bolehIsi2 ? `<button class="kecil bahaya" title="Hapus" onclick="hapusBukti('${esc(b.id)}')">✕</button>` : ''}</span>`).join('') : '<span class="kecil">Belum ada bukti.</span>';
   const b2 = c.bolehIsi2 ? `
       <label class="f">Divisi<input type="text" id="c2Divisi" value="${esc(c['Divisi'])}" placeholder="Contoh: Operasional"></label>
       <label class="f">Batas Penyelesaian${roTeks(tglPanjang(c.batas) + (c.sisa != null ? ' · Sisa ' + c.sisa + ' Hari Kerja' : ''))}</label>
@@ -2862,24 +2862,24 @@ function gambarDetailCar() {
       <label class="f">Tanggal<input type="date" id="c3Tanggal" value="${esc(CARD.hariIni)}"></label>
       <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         <div class="kotakTtd">${TTD_SAYA ? `<img src="data:image/png;base64,${TTD_SAYA}" alt="Tanda tangan">` : '<span class="kecil">Belum ada tanda tangan</span>'}</div>
-        <span class="kecil">${TTD_SAYA ? 'Tanda tangan diambil dari profil Anda dan ditempel di atas tulisan "Tanda Tangan" pada file Word.' : 'Simpan tanda tangan dulu di menu <b>Periksa Data → Tanda Tangan Verifikator</b>.'}<br>${c.status === 'Siap Verifikasi' ? 'Bagian 3 bisa diisi sekarang karena tindakan & bukti sudah dikirim.' : 'Batas penyelesaian sudah tiba.'}</span></div>
+        <span class="kecil">${TTD_SAYA ? 'Tanda tangan diambil dari profil verifikator.' : 'Simpan tanda tangan terlebih dahulu di <b>Periksa Data → Tanda Tangan Verifikator</b>.'}<br>${c.status === 'Siap Verifikasi' ? 'Tindakan dan bukti telah dikirim.' : 'Batas penyelesaian telah tiba.'}</span></div>
       <div class="salah full" id="c3Salah"></div>
       <div class="full" style="display:flex;justify-content:flex-end"><button class="utama" style="background:var(--hijau);border-color:var(--hijau)" onclick="simpanCar3()">Simpan Verifikasi</button></div>`;
   else if (c['Verifikator']) b3 = `<label class="f">Tindakan Efektif?${roTeks(c['Tindakan Efektif'])}</label>
       <label class="f">Hasil${roTeks(c.status === 'Diperpanjang' ? 'CAR Diperpanjang – CAR Baru No. ' + c.baru : 'CAR Selesai')}</label>
       <label class="f full">Penjelasan${roTeks(c['Penjelasan Verifikasi'])}</label>
       <label class="f">Nama Verifikator${roTeks(c['Verifikator'])}</label><label class="f">Tanggal${roTeks(tglPanjang(c['Tanggal Verifikasi']))}</label>`;
-  else b3 = `<div class="full kecil">Belum diverifikasi. QA / Penjamin Mutu mengisi bagian ini setelah Pemantau mengirim tindakan & bukti, atau saat batas penyelesaian tiba (${tglPanjang(c.batas)}).</div>`;
+  else b3 = `<div class="full kecil">Belum diverifikasi. Diisi QA setelah Pemantau mengirim tindakan dan bukti, atau pada batas penyelesaian (${tglPanjang(c.batas)}).</div>`;
   const el = $(CARD.wadah);
   el.innerHTML = `<div class="kartu" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div><a href="#" onclick="kembaliCar();return false" class="kecil">← Kembali Ke Daftar CAR</a>
         <h2 style="margin:4px 0 0">CAR ${esc(c.no)} · ${esc(c.am)} <span class="lencana l-trial">TRIAL</span> ${lencanaCar(c, CARD.hariIni)}</h2>
         <div class="kecil">${esc(c.jabatan)} · ${esc(c.batch)} · Area ${esc(c.area)}</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="unduhCarWord(['${esc(c.no)}'])">⬇ Unduh Word</button>${adminUtama() ? `<button class="bahaya" onclick="hapusCar('${esc(c.no)}','${CARD.wadah}')">🗑 Hapus CAR</button>` : ''}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="unduhCarWord(['${esc(c.no)}'])">⬇ Unduh Word</button>${adminUtama() ? `<button class="bahaya" onclick="hapusCar('${esc(c.no)}','${CARD.wadah}')">Hapus CAR</button>` : ''}</div></div>
     ${c.dari ? `<div class="peringatan">↪ CAR ini adalah <b>perpanjangan dari CAR No. ${esc(c.dari)}</b> (Perpanjangan Ke-${c.ke}).</div>` : ''}
     ${c.baru ? `<div class="peringatan">CAR ini sudah diperpanjang → <a href="#" onclick="bukaCar('${esc(c.baru)}','${CARD.wadah}');return false"><b>CAR No. ${esc(c.baru)}</b></a></div>` : ''}
     <div class="bag"><div class="hd"><span>Bagian 1 – Penemu</span><span class="kecil" style="color:#fff">${c.bolehIsi1 ? 'Terisi Otomatis · Bisa Diedit Admin' : 'Hanya Dibaca'}</span></div><div class="bd">${b1}
-      <div class="full kecil">📌 Sumber: dibuat otomatis dari Laporan Hasil Evaluasi Pemahaman SOP ${esc(c.jabatan)} (${esc(c.batch)}), Panel Evaluasi. <span class="lencana l-trial">TRIAL – Uji Coba, Belum Ada SOP</span></div></div></div>
+      <div class="full kecil">Sumber: Laporan Hasil Evaluasi Pemahaman SOP ${esc(c.jabatan)} (${esc(c.batch)}). <span class="lencana l-trial">TRIAL – Uji Coba, Belum Ada SOP</span></div></div></div>
     <div class="kartu"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
       <h3 style="margin:0">Lampiran – Peserta Tidak Lulus (${c.lampiran.length} Orang)</h3>
       ${c.bolehPerbarui ? `<button class="kecil" onclick="perbaruiCar(${esc(JSON.stringify(c.no))})" title="Ambil ulang peserta tidak lulus (termasuk peserta susulan) dan Top 5 topik">↻ Perbarui Isi CAR</button>` : ''}</div>
@@ -3096,7 +3096,7 @@ async function unggahTtd(inp) {
   TTD_GORES = true;
 }
 async function simpanTtd() {
-  if (!TTD_GORES) { alert('Gambar atau unggah tanda tangan dulu.'); return; }
+  if (!TTD_GORES) { alert('Gambar atau unggah tanda tangan terlebih dahulu.'); return; }
   const data = $('ttdKanvas').toDataURL('image/png').split(',')[1];
   const j = await api('adm_ttd', { data });
   if (!j.ok) { alert(j.pesan); return; }
@@ -3112,12 +3112,12 @@ async function carBeranda() {
   const siap = j.car.filter(c => c.status === 'Siap Verifikasi').length, tunggu = j.car.filter(c => c.status === 'Menunggu Tindakan').length;
   const batas = j.car.filter(c => c.status === 'Menunggu Tindakan' && c.batas <= j.hariIni).length, dua = j.car.filter(c => c.ke >= 2 && !['Selesai', 'Diperpanjang'].includes(c.status)).length;
   $('carBeranda').innerHTML = siap || tunggu ? `<div class="peringatan" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <span>📋 CAR: <b>${siap}</b> siap diverifikasi · <b>${tunggu}</b> menunggu tindakan Pemantau${batas ? ` · <b style="color:var(--merah)">${batas} batas hari ini</b>` : ''}${dua ? ` · <b style="color:var(--merah)">${dua} sudah diperpanjang 2 kali</b>` : ''}</span>
+    <span>CAR: <b>${siap}</b> siap diverifikasi · <b>${tunggu}</b> menunggu tindakan Pemantau${batas ? ` · <b style="color:var(--merah)">${batas} batas hari ini</b>` : ''}${dua ? ` · <b style="color:var(--merah)">${dua} sudah diperpanjang 2 kali</b>` : ''}</span>
     <button class="kecil" onclick="bukaHalaman('hCar')">Buka CAR</button></div>` : '';
   const p = await api('adm_carPengingat', {}, { diam: true });
   // Satu strip ringkas: tiap batch jadi "chip" yang bisa diklik untuk langsung membuat CAR
   $('carPengingat').innerHTML = p.ok && p.belum.length ? `<div class="peringatan" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdecea;border-color:#f3b4ad;color:#7a1f16;padding:8px 12px">
-    <span title="Ada peserta tidak lulus dan sesinya sudah selesai">⚠ <b>Belum Ber-CAR:</b></span>
+    <span title="Ada peserta tidak lulus dan sesinya sudah selesai"><b>Belum Ber-CAR:</b></span>
     ${p.belum.map(b => `<button class="kecil" style="background:#fff;border-color:#e3a39b;color:#7a1f16;padding:3px 10px" title="${b.am} Area Manager · ${b.area} area — klik untuk buat CAR"
       onclick="bukaBuatCarDari(${esc(JSON.stringify(b.jabatan))}, ${esc(JSON.stringify(b.batch))})">${esc(b.jabatan)} · ${esc(b.batch)} <b>(${b.area} area)</b> ›</button>`).join('')}</div>` : '';
 }
@@ -3147,7 +3147,7 @@ function tombolTayang() {
   const b = $('btnTayang'); if (!b) return;
   const g = grupBerjalan(), n = g.reduce((a, x) => a + x.length, 0);
   b.style.display = n ? '' : 'none';
-  b.textContent = `🖥 Tayangkan Layar Penuh (${n} Sesi Berjalan)`;
+  b.textContent = `Tayangkan Layar Penuh (${n} Sesi Berjalan)`;
 }
 function klikTayang() {
   const g = grupBerjalan();
@@ -3189,7 +3189,7 @@ function gambarTayang() {
     .concat(an ? [['Isi Anonim', tot.anonim, '#d7b8ff', `dari ${tot.selesai} selesai`]] : [])
     .concat([['Rata-Rata · Lulus', h ? `${rata} · ${tot.lulus}` : `${ttp} · ${ttp}`, '#ffd479', h ? `${tot.tidak} tidak lulus` : '']]);
   const P = TAYANG.area ? j.peserta.filter(p => p.area === TAYANG.area) : j.peserta;
-  const st = { proses: '<span style="color:#8ec5ff">⏳ Mengerjakan</span>', selesai: '<span style="color:#5fd38d">✔ Selesai</span>', tidakKirim: '<span style="color:#ff8a80">✕ Tidak Kirim</span>' };
+  const st = { proses: '<span style="color:#8ec5ff">Mengerjakan</span>', selesai: '<span style="color:#5fd38d">✔ Selesai</span>', tidakKirim: '<span style="color:#ff8a80">✕ Tidak Kirim</span>' };
   $('tayang').innerHTML = `<div class="tv">
     <div class="tvAtas"><div><div class="tvJudul">${esc(j.jabatan)} · ${esc(j.batch)}</div>
       <div class="tvSub">${[tglIndo(j.tanggal), j.jamMulai ? String(j.jamMulai).slice(0, 5) + (j.jamTutup ? '–' + String(j.jamTutup).slice(0, 5) : '') + ' WIB' : '', A.length + ' Area'].filter(Boolean).map(esc).join(' · ')}</div></div>
@@ -3202,10 +3202,10 @@ function gambarTayang() {
     <div class="tvSub" style="margin:6px 0 14px">${tot.selesai} Dari ${tot.masuk} Peserta Sudah Selesai${an ? ` · ${tot.anonim} Sudah Mengisi Bagian Anonim` : ''}</div>
     ${A.length > 1 ? `<div style="margin-bottom:12px">${[['', 'Semua Area', tot.masuk]].concat(A.map(a => [a.area, a.area, a.masuk])).map(x => `<button class="tvChip ${TAYANG.area === x[0] ? 'on' : ''}" onclick="TAYANG.area='${esc(x[0])}';gambarTayang()">${esc(x[1])} (${x[2]})</button>`).join('')}</div>` : ''}
     <table class="tvTabel"><tr><th>Nama</th><th>Area</th><th>Toko</th><th>Status</th>${an ? '<th>Anonim</th>' : ''}</tr>
-      ${P.map(p => `<tr><td>${esc(p.nama)}</td><td>${esc(p.area)}</td><td>${esc(p.toko)}</td><td>${st[p.status]}</td>${an ? `<td>${p.anonim === 'Sudah' ? '<span style="color:#d7b8ff">✔ Sudah</span>' : p.anonim === 'Belum' ? '<span style="color:#9fb3cc">⏳ Belum</span>' : '<span style="color:#6f86a3">—</span>'}</td>` : ''}</tr>`).join('') || `<tr><td colspan="5" style="color:#9fb3cc">Belum ada peserta.</td></tr>`}</table>
+      ${P.map(p => `<tr><td>${esc(p.nama)}</td><td>${esc(p.area)}</td><td>${esc(p.toko)}</td><td>${st[p.status]}</td>${an ? `<td>${p.anonim === 'Sudah' ? '<span style="color:#d7b8ff">✔ Sudah</span>' : p.anonim === 'Belum' ? '<span style="color:#9fb3cc">Belum</span>' : '<span style="color:#6f86a3">—</span>'}</td>` : ''}</tr>`).join('') || `<tr><td colspan="5" style="color:#9fb3cc">Belum ada peserta.</td></tr>`}</table>
     <div class="tvBawah"><span class="tvSub" style="font-size:13px">Nilai per peserta tidak ditampilkan di Mode Tayang.</span>
-      <div style="display:flex;gap:8px"><button class="tvBt ${h ? '' : 'utamaTv'}" onclick="TAYANG.hasil=!TAYANG.hasil;gambarTayang()">${h ? '🙈 Tutup Hasil' : '👁 Tampilkan Hasil'}</button>
-      <button class="tvBt" onclick="document.fullscreenElement ? document.exitFullscreen() : $('tayang').requestFullscreen && $('tayang').requestFullscreen()">⛶ Layar Penuh</button>
+      <div style="display:flex;gap:8px"><button class="tvBt ${h ? '' : 'utamaTv'}" onclick="TAYANG.hasil=!TAYANG.hasil;gambarTayang()">${h ? 'Tutup Hasil' : 'Tampilkan Hasil'}</button>
+      <button class="tvBt" onclick="document.fullscreenElement ? document.exitFullscreen() : $('tayang').requestFullscreen && $('tayang').requestFullscreen()">Layar Penuh</button>
       <button class="tvBt" onclick="tutupTayang()">✕ Keluar</button></div></div></div>`;
 }
 // Pembaruan otomatis tiap 30 detik (berhenti saat tab tidak dilihat; tidak menumpuk)
@@ -3276,12 +3276,12 @@ $('pdCetak').onclick = () => { document.body.classList.add('cetakPanduan'); wind
 <div id="dlgTempel" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:60;align-items:center;justify-content:center;padding:20px">
   <div class="kartu" style="width:min(900px,100%);max-height:92vh;overflow:auto;margin:0">
     <h3 id="tpJudul" style="margin:0 0 4px">Tempel Hasil AI</h3>
-    <p class="kecil" style="margin:0 0 8px">Tempel seluruh jawaban AI (boleh semua area sekaligus). Panel membaca bagian "=== AREA: … ===" beserta tabel TEMUAN dan REKOMENDASI (Topik | Responden | Uraian | Nomor).</p>
+    <p class="kecil" style="margin:0 0 8px">Tempel seluruh jawaban AI. Format yang dibaca: judul "=== AREA: … ===", lalu TEMUAN dan REKOMENDASI dengan baris Topik | Responden | Uraian | Nomor.</p>
     <textarea id="tpTeks" rows="8" style="width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px" placeholder="=== AREA: Yogyakarta ===&#10;TEMUAN&#10;Topik | Responden | Uraian | Nomor&#10;Setoran bank terlambat | 5 | Kasir merangkap pelayanan saat ramai | #3 #11"></textarea>
     <div style="display:flex;justify-content:flex-end;margin:8px 0"><button onclick="prosesTempelAI()">Baca Teks</button></div>
     <div id="tpHasil"></div>
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
-      <span class="kecil">Setiap area disimpan sebagai Temuan per area (Area Manager: Semua).</span>
+      <span class="kecil">Setiap area disimpan sebagai temuan per area.</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="tutupTempelAI()">Batal</button><span id="tpTombol" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
     </div>
   </div>
