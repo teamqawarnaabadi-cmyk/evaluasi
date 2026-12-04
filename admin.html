@@ -92,9 +92,10 @@
   .judulUrut { border:0; background:transparent; padding:0; font:inherit; color:inherit; font-weight:600; } .judulUrut.aktif { color:var(--biru); }
   .kartuSalah { display:flex; gap:14px; align-items:flex-start; padding:12px; border:1px solid #eef0f3; border-radius:10px; margin-bottom:8px; }
   .angkaSalah { min-width:86px; text-align:center; } .angkaSalah b { display:block; font-size:24px; color:var(--merah); line-height:1.1; } .angkaSalah span { font-size:11px; color:#4b5563; }
-  .barisTemuan { display:grid; grid-template-columns:36px minmax(140px,1.4fr) 100px 80px minmax(220px,3fr) 40px; gap:8px; align-items:start; margin-bottom:8px; }
+  .barisTemuan { display:grid; grid-template-columns:36px minmax(180px,1.6fr) 90px 70px minmax(260px,3.4fr) 40px; gap:8px; align-items:start; margin-bottom:8px; }
   .barisTemuan.kepala { font-size:12px; font-weight:600; color:#4b5563; margin-bottom:4px; }
   .barisTemuan button { width:38px; height:38px; padding:0; }
+  .barisTemuan textarea.tumbuh { resize:vertical; overflow:hidden; min-height:42px; line-height:1.45; }
   .kosongTemuan { border:1px dashed #9ca3af; border-radius:10px; padding:24px; text-align:center; color:#4b5563; }
   .infoBiru { background:#e8f0f8; border:1px solid #c7d7ea; border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:14px; }
   .barisSoal { display:grid; grid-template-columns:34px 1fr auto; gap:10px; padding:12px 0; border-bottom:1px solid #f0f2f5; align-items:start; }
@@ -612,6 +613,8 @@
       <li>Nomor <b>#</b> sama di panel, Excel, dan teks AI. Nomor yang sama = responden yang sama di semua pertanyaan.</li>
       <li><b>Pertanyaan pilihan (Checklist)</b>: persen dihitung <b>dari total pilihan</b> sehingga jumlahnya 100% (ada baris Total). Kolom "Responden yang Memilih" menunjukkan berapa orang dari seluruh responden yang memilih pilihan itu.</li>
     </ul>
+    <h4>Mode Baca dan Mode Edit</h4>
+    <p>Form Temuan &amp; Rekomendasi tampil dalam <b>mode baca</b> (tabel rapi, sama seperti yang dilihat pemantau). Tekan <b>Edit</b> (atau <b>Isi Manual</b> bila masih kosong) untuk mengubah. Tombol <b>Tempel Hasil AI → Isi Form</b> dan <b>Susun dari Temuan per Area</b> juga langsung membuka mode edit. Di mode edit tekan <b>Simpan</b> untuk menyimpan atau <b>Batal</b> untuk membuang perubahan.</p>
     <h4>Temuan per Area dengan Bantuan AI</h4>
     <ol>
       <li>Di kotak Bahan bacaan, pilih <b>Per area</b> di samping tombol <b>Salin Semua untuk AI</b>, lalu tekan tombolnya. Semua pertanyaan isian dikirim sekaligus, dikelompokkan per area.</li>
@@ -1762,8 +1765,9 @@ async function simpanTempelAI() {
   const j = await api('adm_simpanTemuanBanyak', { batch: LAP.batch, jabatan: LAP.jabatan,
     daftar: pilih.map(x => ({ area: x.cocok, am: '', temuan: urutResp(x.temuan), rekomendasi: urutResp(x.rekomendasi) })) });
   if (!j.ok) { alert(j.pesan); return; }
-  LAP.temuan = j.temuan; TEMUAN_EDIT = null; tutupTempelAI(); gambarSuara(saring());
-  alert(`Temuan ${pilih.length} area tersimpan.` + (temuanArea().length ? ' Jangan lupa susun ulang Temuan Semua area.' : ''));
+  LAP.temuan = j.temuan; TEMUAN_EDIT = null; tutupTempelAI();
+  TEMUAN_PESAN = `Temuan ${pilih.length} area tersimpan (${pilih.map(x => x.cocok).join(', ')}). Jangan lupa susun ulang Temuan Semua area.`;
+  gambarSuara(saring());
 }
 
 // --- Semua area disusun dari temuan per area (tanpa AI) ---
@@ -1826,8 +1830,8 @@ function temuanUntuk(f) {
 }
 function tabelTemuanBaca(judul, d, id) {
   return `<div class="kepalaKartu" style="margin-top:6px"><h3 style="margin:0;color:var(--biru)">${judul}</h3>${d.length ? tombolSalin(id) : ''}</div>
-    ${d.length ? `<div class="geser"><table id="${id}"><tr><th style="width:36px">No</th><th>Topik</th><th style="text-align:right">Responden</th><th style="text-align:right">Area</th><th>Uraian</th></tr>
-    ${d.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.topik)}</b></td><td style="text-align:right">${x.resp}</td><td style="text-align:right">${x.nArea}</td><td style="white-space:pre-line">${esc(x.uraian)}</td></tr>`).join('')}</table></div>`
+    ${d.length ? `<div class="geser"><table id="${id}" style="table-layout:fixed;min-width:640px"><colgroup><col style="width:44px"><col style="width:28%"><col style="width:100px"><col style="width:64px"><col></colgroup><tr><th>No</th><th>Topik</th><th style="text-align:right">Responden</th><th style="text-align:right">Area</th><th>Uraian</th></tr>
+    ${d.map((x, i) => `<tr><td>${i + 1}</td><td style="white-space:normal"><b>${esc(x.topik)}</b></td><td style="text-align:right">${x.resp}</td><td style="text-align:right">${x.nArea}</td><td style="white-space:pre-line">${esc(x.uraian)}</td></tr>`).join('')}</table></div>`
     : '<div class="kecil">Belum ada.</div>'}`;
 }
 function gambarSuara(f) {
@@ -1842,17 +1846,19 @@ function gambarSuara(f) {
         : '<div class="kosongTemuan">Temuan & rekomendasi untuk pilihan ini belum tersedia.</div>'}</div>`;
     return;
   }
-  if (!TEMUAN_EDIT || TEMUAN_EDIT.kunci !== kunci) TEMUAN_EDIT = { kunci, temuan: ada.temuan.map(x => ({ ...x })), rekomendasi: ada.rekomendasi.map(x => ({ ...x })) };
+  // Mode baca (seperti tampilan pemantau) kecuali admin sedang mengedit pilihan ini
+  const edit = !!(TEMUAN_EDIT && TEMUAN_EDIT.kunci === kunci);
+  const adaIsi = ada.temuan.length || ada.rekomendasi.length;
   const lama = (LAP.catatan || []).find(c => c.area === (f.a || '') && c.am === (f.m || ''));
   const daftar = (jenis, judul) => `
     <h3 style="margin:14px 0 6px;color:var(--biru)">${judul} <span class="kecil" style="font-weight:400">· diurutkan otomatis dari jumlah responden terbanyak saat disimpan</span></h3>
     <div class="barisTemuan kepala"><div>No</div><div>Topik</div><div>Responden</div><div>Area</div><div>Uraian</div><div></div></div>
     ${TEMUAN_EDIT[jenis].map((x, i) => `<div class="barisTemuan">
       <div style="padding-top:9px;font-weight:700;color:var(--biru)">${i + 1}</div>
-      <input type="text" aria-label="Topik" data-j="${jenis}" data-i="${i}" data-k="topik" value="${esc(x.topik)}">
+      <textarea rows="2" class="tumbuh" aria-label="Topik" data-j="${jenis}" data-i="${i}" data-k="topik">${esc(x.topik)}</textarea>
       <input type="number" min="0" aria-label="Jumlah responden" data-j="${jenis}" data-i="${i}" data-k="resp" value="${esc(x.resp)}">
       <input type="number" min="0" aria-label="Jumlah area" data-j="${jenis}" data-i="${i}" data-k="nArea" value="${esc(x.nArea)}">
-      <textarea rows="2" aria-label="Uraian" data-j="${jenis}" data-i="${i}" data-k="uraian">${esc(x.uraian)}</textarea>
+      <textarea rows="2" class="tumbuh" aria-label="Uraian" data-j="${jenis}" data-i="${i}" data-k="uraian">${esc(x.uraian)}</textarea>
       <button class="bahaya" aria-label="Hapus baris" onclick="hapusBarisTemuan('${jenis}',${i})">✕</button></div>
       ${x._mirip != null && TEMUAN_EDIT[jenis][x._mirip] ? `<div class="kecil" style="margin:-4px 0 6px 44px;color:#b45309">Mirip dengan "${esc(TEMUAN_EDIT[jenis][x._mirip].topik)}". <a href="#" onclick="gabungTopik('${jenis}',${i});return false">Gabungkan</a></div>` : ''}`).join('') || '<div class="kecil" style="margin:4px 0">Belum ada baris.</div>'}
     <button style="border-style:dashed;margin-top:6px" onclick="tambahBarisTemuan('${jenis}')">+ Tambah ${judul.toLowerCase()}</button>`;
@@ -1881,21 +1887,35 @@ function gambarSuara(f) {
           <label class="kecil"><input type="checkbox" id="cekMin5" ${batasOn ? 'checked' : ''}> Tampilkan hanya bila minimal 5 jawaban</label></div></div>
         ${batasOn && f.n.length < 5 ? '' : '<div class="kecil" style="margin:-4px 0 6px">Jawaban &quot;tidak ada kendala&quot; dipisah; sisanya diurutkan dari responden terbanyak. Nomor (#) sama dengan di Excel dan teks untuk AI.</div>'}${isi}</div>`;
   }
-  $('tSuara').innerHTML = `<div class="kartu">
-      <div class="kepalaKartu"><div><h3 style="margin:0">Temuan & Rekomendasi · ${lingkup}</h3>
-        <div class="kecil">Diisi manual atau dari hasil AI. Pemantau hanya bisa melihat setelah disimpan.${ada.waktu ? ' Terakhir disimpan ' + esc(ada.waktu) + '.' : ''}</div>
-        ${!f.a && !f.m && LAP.adaAnonim ? (() => { const st = statusAreaTemuan(); return `<div class="kecil">Status per area: ${st.sudah.length} dari ${st.semua.length} area sudah punya temuan${st.belum.length ? ' (belum: ' + esc(st.belum.join(', ')) + ')' : ''}.</div>`; })() : ''}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${LAP.adaAnonim ? '<button class="kecil" onclick="bukaTempelAI()">Tempel Hasil AI</button>' : ''}${!f.a && !f.m && temuanArea().length ? '<button class="kecil utama" onclick="susunSemuaArea()">Susun dari Temuan per Area</button>' : ''}</div></div>
-      ${!f.a && !f.m ? pengingatSemuaArea() : ''}
-      ${lama && (lama.temuan || lama.rekomendasi) ? `<details class="panel"><summary class="kecil">Catatan Versi Lama (Sebelum Format Baru)</summary><div class="kecil" style="white-space:pre-line"><b>Temuan:</b> ${esc(lama.temuan)}\n<b>Rekomendasi:</b> ${esc(lama.rekomendasi)}</div></details>` : ''}
+  const tombolAtas = [
+    !edit ? `<button class="kecil ${adaIsi ? '' : 'utama'}" onclick="mulaiEditTemuan()">${adaIsi ? 'Edit' : 'Isi Manual'}</button>` : '',
+    LAP.adaAnonim ? '<button class="kecil" onclick="bukaTempelAI()">Tempel Hasil AI</button>' : '',
+    !f.a && !f.m && temuanArea().length ? '<button class="kecil utama" onclick="susunSemuaArea()">Susun dari Temuan per Area</button>' : ''].join('');
+  const pesan = TEMUAN_PESAN; TEMUAN_PESAN = '';
+  const bodiBaca = adaIsi ? tabelTemuanBaca('Temuan', ada.temuan, 'tbTemuan') + tabelTemuanBaca('Rekomendasi', ada.rekomendasi, 'tbRekom')
+    : `<div class="kosongTemuan">Belum ada temuan untuk pilihan ini. Tekan <b>${LAP.adaAnonim ? 'Tempel Hasil AI' : 'Isi Manual'}</b>${!f.a && !f.m && temuanArea().length ? ' atau <b>Susun dari Temuan per Area</b>' : ''}.</div>`;
+  const bodiEdit = !edit ? '' : `<div class="peringatan" style="margin:10px 0 0;background:#eef5fb;border-color:#c9dcef;color:#1f4e78">Mode edit. Perubahan baru tersimpan setelah menekan <b>Simpan</b>.</div>
       ${daftar('temuan', 'Temuan')}
       <div style="border-top:1px solid var(--garis);margin-top:16px"></div>
       ${daftar('rekomendasi', 'Rekomendasi')}
       <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:14px">
-        <span class="berhasil" id="okTemuan" style="margin:0"></span><button class="utama" id="btnSimpanTemuan">Simpan</button></div>
+        <span class="berhasil" id="okTemuan" style="margin:0"></span><button onclick="batalEditTemuan()">Batal</button><button class="utama" id="btnSimpanTemuan">Simpan</button></div>`;
+  $('tSuara').innerHTML = `<div class="kartu">
+      <div class="kepalaKartu"><div><h3 style="margin:0">Temuan & Rekomendasi · ${lingkup}</h3>
+        <div class="kecil">${ada.waktu ? `Terakhir disimpan ${esc(ada.waktu)}${ada.oleh ? ' oleh ' + esc(ada.oleh) : ''}. ` : ''}Pemantau hanya melihat yang sudah disimpan.</div>
+        ${!f.a && !f.m && LAP.adaAnonim ? (() => { const st = statusAreaTemuan(); return `<div class="kecil">Status per area: ${st.sudah.length} dari ${st.semua.length} area sudah punya temuan${st.belum.length ? ' (belum: ' + esc(st.belum.join(', ')) + ')' : ''}.</div>`; })() : ''}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${tombolAtas}</div></div>
+      ${!f.a && !f.m ? pengingatSemuaArea() : ''}
+      ${pesan ? `<div class="berhasil" style="margin:8px 0 0">${esc(pesan)}</div>` : ''}
+      ${lama && (lama.temuan || lama.rekomendasi) ? `<details class="panel"><summary class="kecil">Catatan Versi Lama (Sebelum Format Baru)</summary><div class="kecil" style="white-space:pre-line"><b>Temuan:</b> ${esc(lama.temuan)}\n<b>Rekomendasi:</b> ${esc(lama.rekomendasi)}</div></details>` : ''}
+      ${edit ? bodiEdit : bodiBaca}
     </div>${bacaan}`;
+  // tinggi kolom teks mengikuti isi
+  const tumbuh = el => { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; };
+  document.querySelectorAll('#tSuara textarea.tumbuh').forEach(el => { tumbuh(el); el.addEventListener('input', () => tumbuh(el)); });
   document.querySelectorAll('#tSuara [data-j]').forEach(el => el.oninput = () => { TEMUAN_EDIT[el.dataset.j][+el.dataset.i][el.dataset.k] = el.value; });
   if ($('cekMin5')) $('cekMin5').onchange = () => gambarSuara(saring());
+  if (!edit) return;
   $('btnSimpanTemuan').onclick = async () => {
     const bersih = arr => urutResp(arr.filter(x => String(x.topik || '').trim() || String(x.uraian || '').trim()));
     const kosongResp = TEMUAN_EDIT.temuan.concat(TEMUAN_EDIT.rekomendasi).some(x => (String(x.topik || '').trim() || String(x.uraian || '').trim()) && !String(x.topik || '').trim());
@@ -1918,9 +1938,19 @@ function gambarSuara(f) {
       temuan: bersih(TEMUAN_EDIT.temuan), rekomendasi: bersih(TEMUAN_EDIT.rekomendasi) }, { diam: true });
     if (!j.ok) { $('okTemuan').textContent = ''; alert(j.pesan); return; }
     LAP.temuan = j.temuan;
-    TEMUAN_EDIT = null; gambarSuara(saring());
-    $('okTemuan').textContent = 'Tersimpan.' + catatan;
+    TEMUAN_EDIT = null; TEMUAN_PESAN = 'Tersimpan.' + catatan; gambarSuara(saring());
   };
+}
+let TEMUAN_PESAN = '';
+function mulaiEditTemuan() {
+  const f = saring(), ada = temuanUntuk(f);
+  TEMUAN_EDIT = { kunci: LAP.jabatan + '|' + LAP.batch + '|' + (f.a || '') + '|' + (f.m || ''), temuan: ada.temuan.map(x => ({ ...x })), rekomendasi: ada.rekomendasi.map(x => ({ ...x })) };
+  if (!TEMUAN_EDIT.temuan.length) TEMUAN_EDIT.temuan.push({ topik: '', resp: '', nArea: '', uraian: '' });
+  gambarSuara(f);
+}
+function batalEditTemuan() {
+  if (!confirm('Batalkan perubahan yang belum disimpan?')) return;
+  TEMUAN_EDIT = null; gambarSuara(saring());
 }
 function tambahBarisTemuan(j) { TEMUAN_EDIT[j].push({ topik: '', resp: '', nArea: '', uraian: '' }); gambarSuara(saring()); }
 function hapusBarisTemuan(j, i) { TEMUAN_EDIT[j].splice(i, 1); gambarSuara(saring()); }
