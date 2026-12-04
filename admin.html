@@ -616,7 +616,7 @@
     <ol>
       <li>Di kotak Bahan bacaan, pilih <b>Per area</b> di samping tombol <b>Salin Semua untuk AI</b>, lalu tekan tombolnya. Semua pertanyaan isian dikirim sekaligus, dikelompokkan per area.</li>
       <li>Bila sebagian area sudah punya temuan, centang <b>hanya area yang belum punya temuan</b> (aktif otomatis) agar area lama tidak dikirim ulang. Nama tema yang sudah tersimpan ikut dikirim sebagai daftar wajib, sehingga AI memakai kata yang sama walaupun dijalankan di hari berbeda.</li>
-      <li>Tempel teks ke Claude atau AI lain. AI menjawab dengan format tetap: <code>=== AREA: … ===</code>, lalu TEMUAN dan REKOMENDASI (Topik | Responden | Uraian | Nomor).</li>
+      <li>Tempel teks ke Claude atau AI lain. Semua mode (Per area, Gabungan, dan per pertanyaan) meminta AI menjawab dengan format tetap: <code>=== AREA: … ===</code>, lalu TEMUAN dan REKOMENDASI (Topik | Responden | Uraian | Nomor).</li>
       <li>Di form Temuan, tekan <b>Tempel Hasil AI</b>, tempel seluruh jawaban AI, tekan <b>Baca Teks</b>. Panel menampilkan area yang terbaca. Area yang sudah punya temuan <b>tidak dicentang</b>; centang bila memang ingin memperbaruinya (mis. ada peserta susulan). Nama area yang tidak dikenal bisa dipilih dari daftar.</li>
       <li>Tekan <b>Simpan Area yang Dicentang</b> (semua sekaligus), atau <b>Isi Form Area Ini Saja</b> untuk memeriksa satu area sebelum disimpan.</li>
     </ol>
@@ -741,6 +741,7 @@
     <p><b>Bagaimana membaca jawaban anonim yang banyak dengan cepat?</b><br>Di tab Temuan &amp; Rekomendasi: baca daftar "perlu dibaca" (jawaban "tidak ada kendala" sudah dipisah), gunakan tombol kata yang sering muncul, atau tekan <b>Salin untuk AI</b> lalu cocokkan nomor # yang disebut AI. Bisa juga <b>Unduh Excel Jawaban Anonim</b> dan isi kolom Kelompok.</p>
     <p><b>Area evaluasinya tidak bersamaan, bagaimana membuat temuan?</b><br>Buat temuan per area setiap gelombang selesai (Salin Semua untuk AI mode Per area, hanya area yang belum punya temuan → Tempel Hasil AI). Setelah area baru tersimpan, tekan <b>Susun dari Temuan per Area</b> di Semua area lalu Simpan.</p>
     <p><b>Persen kendala (Checklist) totalnya lebih dari 100%?</b><br>Versi terbaru menghitung persen dari total pilihan (total 100%); jumlah orang yang memilih tetap terlihat di kolom Responden yang Memilih.</p>
+    <p><b>Tempel Hasil AI: "Tidak ada baris yang terbaca"?</b><br>Jawaban AI berbentuk uraian bebas, bukan format tetap (=== AREA: … ===, TEMUAN / REKOMENDASI, baris dengan tanda |). Salin ulang dari tombol Salin Semua untuk AI versi terbaru (semua mode sudah memuat aturan format), atau salin kalimat permintaan format yang muncul di jendela Tempel, kirim ke AI yang sama, lalu tempel jawabannya.</p>
     <p><b>Jawaban anonim tidak tampil?</b><br>Responden kurang dari 5. Hilangkan centang "Tampilkan hanya bila minimal 5 jawaban".</p>
     <p><b>Apakah jawaban anonim bisa ditelusuri?</b><br>Tidak. Disimpan di file terpisah tanpa nama, NIP, kode toko, atau jam, dan urutannya diacak.</p>
   </div>
@@ -1562,16 +1563,27 @@ function teksAIUraian(h, nomorSoal) {
 }
 function salinUntukAI(k) {
   const f = SUARA_F, semua = hitungSuara(f.n);
+  const judulBagian = f.a || 'Semua area', tema = daftarTema();
   const pembuka = `Kelompokkan jawaban anonim di bawah ini menjadi tema temuan.
 Aturan:
-1. Satu tema = satu masalah yang sama. Tulis judul tema singkat (maks. 6 kata).
-2. Untuk setiap tema sebutkan: jumlah responden, area, dan NOMOR jawaban (#) yang masuk tema itu.
-3. Urutkan dari jumlah responden terbanyak. Jangan menambah informasi yang tidak ada di jawaban.
-4. Jawaban "tidak ada kendala" sudah dipisahkan; abaikan.
-5. Di akhir, buat 3-5 rekomendasi singkat beserta tema yang didukungnya.
-6. Nomor # menunjukkan responden yang sama di semua pertanyaan.
+1. Satu jawaban bisa berisi lebih dari satu isu. Masukkan responden itu ke setiap tema yang sesuai.
+2. Judul tema singkat (maks. 6 kata). Urutkan dari jumlah responden terbanyak. Jangan menambah informasi yang tidak ada di jawaban.
+3. Jawaban "tidak ada kendala / sudah sesuai" sudah dipisahkan dan tidak dicantumkan.
+4. Buat juga 3-5 rekomendasi singkat.
+5. Format jawaban WAJIB persis seperti ini (pakai tanda | , tanpa tabel markdown, tanpa penomoran, tanpa penjelasan lain):
+=== AREA: ${judulBagian} ===
+TEMUAN
+Topik | Responden | Uraian | Nomor
+REKOMENDASI
+Topik | Responden | Uraian | Nomor
+6. Responden = jumlah orang. Uraian = 1 kalimat ringkas. Nomor = nomor jawaban (#) yang mendukung.` +
+    (tema.temuan.length || tema.rekomendasi.length ? `
+7. Pakai nama tema yang sudah dipakai bila maksudnya sama:
+   Temuan: ${tema.temuan.join('; ') || '-'}
+   Rekomendasi: ${tema.rekomendasi.join('; ') || '-'}` : '') + `
 
-Jabatan: ${LAP.jabatan} · Batch: ${LAP.batch} · Area: ${f.a || 'Semua area'}${f.m ? ' · Area Manager: ' + f.m : ''} · Responden: ${f.n.length}\n\n`;
+`;
+  const keterangan = `Jabatan: ${LAP.jabatan} · Batch: ${LAP.batch} · Area: ${f.a || 'Semua area'}${f.m ? ' · Area Manager: ' + f.m : ''} · Responden: ${f.n.length}\n\n`;
   let isi;
   if (k >= 0) isi = teksAIUraian(semua[k], k + 1);
   else isi = semua.map((h, i) => {
@@ -1579,7 +1591,7 @@ Jabatan: ${LAP.jabatan} · Batch: ${LAP.batch} · Area: ${f.a || 'Semua area'}${
     if (h.jenis === 'yt') return `Pertanyaan ${i + 1}: ${h.s.teks}\nYa: ${h.ya} (${teksArea(h.areaYa) || '-'}) · Tidak: ${h.tidak} (${teksArea(h.areaTidak) || '-'})`;
     return `Pertanyaan ${i + 1}: ${h.s.teks}\n` + h.hit.map(([o, c]) => `- ${o}: ${c} (${pct(c, h.totalPilih).toFixed(1)}% dari total pilihan; ${c} dari ${h.n} responden)`).join('\n') + (h.lain.length ? '\nLainnya:\n' + h.lain.map(t => '- ' + t).join('\n') : '');
   }).join('\n\n');
-  salinTeks(pembuka + isi, 'Teks untuk AI sudah disalin. Tempel (Ctrl+V) ke Claude atau AI lain.');
+  salinTeks(pembuka + keterangan + isi, 'Teks untuk AI sudah disalin. Tempel (Ctrl+V) ke Claude atau AI lain, lalu tempel jawabannya lewat tombol "Tempel Hasil AI".');
 }
 async function unduhExcelAnonim() {
   if (!await siapPustaka('XLSX')) return;
@@ -1675,12 +1687,13 @@ function bacaHasilAI(teks) {
   const bersih = l => l.replace(/[*_`#>]/g, '').trim();
   String(teks || '').split(/\r?\n/).forEach(raw => {
     const l = bersih(raw); if (!l) return;
-    const m = l.match(/^=*\s*-*\s*AREA\s*[:：]\s*(.+?)\s*(\(.*\))?\s*-*\s*=*$/i);
+    const m = l.match(/^=*\s*-*\s*AREA\s*[:：]\s*(.+?)\s*(\(.*\))?\s*-*\s*=*$/i) || (/^=+.*=+$/.test(l) && l.match(/^=+\s*(semua area)\s*=+$/i));
     if (m) { cur = { area: m[1].trim(), temuan: [], rekomendasi: [] }; bagian.push(cur); jenis = null; return; }
-    if (/^temuan\s*:?$/i.test(l)) { jenis = 'temuan'; return; }
-    if (/^rekomendasi\s*:?$/i.test(l)) { jenis = 'rekomendasi'; return; }
+    if (/^(\d+[.)]\s*)?(daftar\s+)?temuan\s*:?$/i.test(l)) { jenis = 'temuan'; return; }
+    if (/^(\d+[.)]\s*)?(daftar\s+)?rekomendasi\s*:?$/i.test(l)) { jenis = 'rekomendasi'; return; }
     if (!l.includes('|') || !jenis) return;
     const c = l.replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+    c[0] = c[0].replace(/^\d+[.)]\s*/, '');
     if (/^topik$/i.test(c[0]) || /^[-:\s]+$/.test(c.join(''))) return;
     const angkaSel = v => /^\d+([.,]\d+)?$/.test(String(v || '').replace(/\s*(orang|responden)$/i, ''));
     const num = v => Number(String(v || '').replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
@@ -1699,6 +1712,12 @@ function cocokArea(nama) {
   return daftar.find(a => n(a) === n(nama)) || daftar.find(a => n(a).includes(n(nama)) || n(nama).includes(n(a))) || '';
 }
 let TEMPEL = null;
+const PERINTAH_FORMAT = `Tulis ulang hasil di atas dengan format WAJIB persis seperti ini (pakai tanda | , tanpa tabel markdown, tanpa penomoran, tanpa penjelasan lain). Satu bagian per area; bila hanya satu area, tetap tulis judulnya:
+=== AREA: <nama area> ===
+TEMUAN
+Topik | Responden | Uraian | Nomor
+REKOMENDASI
+Topik | Responden | Uraian | Nomor`;
 function bukaTempelAI() {
   TEMPEL = null;
   $('tpJudul').textContent = `Tempel Hasil AI – ${LAP.jabatan} · ${LAP.batch}`;
@@ -1708,30 +1727,33 @@ function bukaTempelAI() {
 function tutupTempelAI() { $('dlgTempel').style.display = 'none'; }
 function prosesTempelAI() {
   const f = saring(), b = bacaHasilAI($('tpTeks').value);
-  if (!b.length) { $('tpHasil').innerHTML = '<div class="salah">Tidak ada baris yang terbaca. Pastikan ada judul TEMUAN / REKOMENDASI dan baris dengan tanda |.</div>'; $('tpTombol').innerHTML = ''; return; }
+  if (!b.length) { $('tpHasil').innerHTML = `<div class="salah">Tidak ada baris yang terbaca. Jawaban AI harus memakai format tetap: judul <b>=== AREA: … ===</b>, lalu <b>TEMUAN</b> / <b>REKOMENDASI</b> dan baris berisi tanda <b>|</b>.</div>
+      <div class="kecil" style="margin-top:6px">Bila jawaban AI berbentuk uraian bebas, salin ulang teks dari tombol <b>Salin Semua untuk AI</b> (versi terbaru sudah memuat aturan format), atau kirim ke AI yang sama kalimat berikut lalu tempel jawabannya:</div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><pre id="tpMinta" style="flex:1;margin:0;white-space:pre-wrap;font-size:12px;background:#f7f8fa;border:1px solid var(--garis);border-radius:8px;padding:8px">${esc(PERINTAH_FORMAT)}</pre><button class="kecil" onclick="salinTeks(PERINTAH_FORMAT, 'Kalimat permintaan format sudah disalin.')">Salin</button></div>`; $('tpTombol').innerHTML = ''; return; }
   const sudah = new Set(temuanArea().map(x => x.area)), daftarArea = unik(LAP.peserta.map(x => x.area).concat(LAP.anonim.map(x => x.area))).filter(a => a && a !== '-').sort();
-  b.forEach(x => { x.cocok = x.area ? cocokArea(x.area) : (f.a || ''); x.cek = !!x.cocok && !sudah.has(x.cocok); });
+  b.forEach(x => { x.semua = /^semua( area)?$/i.test(x.area); x.cocok = x.semua ? '' : x.area ? cocokArea(x.area) : (f.a || ''); x.cek = !!x.cocok && !sudah.has(x.cocok); });
   TEMPEL = b;
   const tt = b.reduce((t, x) => t + x.temuan.length, 0), tr = b.reduce((t, x) => t + x.rekomendasi.length, 0);
   $('tpHasil').innerHTML = `<div class="berhasil" style="margin:0 0 8px">Terbaca <b>${b.length} area</b>, ${tt} baris temuan, ${tr} baris rekomendasi. Area yang sudah punya temuan tidak dicentang agar tidak tertimpa tanpa sengaja.</div>
     <div class="geser" style="max-height:300px;overflow:auto"><table class="kecilTabel"><tr><th style="width:30px"></th><th>Area</th><th>Temuan</th><th>Rekomendasi</th><th>Keterangan</th></tr>
-    ${b.map((x, i) => `<tr><td><input type="checkbox" data-tp="${i}" ${x.cek ? 'checked' : ''} ${x.cocok ? '' : 'disabled'}></td>
-      <td>${x.cocok ? esc(x.cocok) : `<span class="salah" style="margin:0">${esc(x.area || '(tanpa judul area)')}</span>`}</td><td>${x.temuan.length}</td><td>${x.rekomendasi.length}</td>
-      <td class="kecil" style="white-space:normal">${!x.cocok ? `Nama area tidak dikenal. Pilih: <select data-tpa="${i}" class="kecil" style="width:auto"><option value="">—</option>${daftarArea.map(a => `<option>${esc(a)}</option>`).join('')}</select>`
+    ${b.map((x, i) => `<tr><td><input type="checkbox" data-tp="${i}" ${x.cek ? 'checked' : ''} ${x.cocok && !x.semua ? '' : 'disabled'}></td>
+      <td>${x.semua ? 'Semua area' : x.cocok ? esc(x.cocok) : `<span class="salah" style="margin:0">${esc(x.area || '(tanpa judul area)')}</span>`}</td><td>${x.temuan.length}</td><td>${x.rekomendasi.length}</td>
+      <td class="kecil" style="white-space:normal">${x.semua ? 'Untuk Temuan Semua area: pilih saringan Area Semua, lalu tekan Isi Form.' : !x.cocok ? `Nama area tidak dikenal. Pilih: <select data-tpa="${i}" class="kecil" style="width:auto"><option value="">—</option>${daftarArea.map(a => `<option>${esc(a)}</option>`).join('')}</select>`
         : sudah.has(x.cocok) ? '<span style="color:#b45309">Sudah punya temuan tersimpan. Centang bila ingin diganti.</span>' : 'Belum ada temuan tersimpan'}</td></tr>`).join('')}</table></div>`;
   document.querySelectorAll('[data-tpa]').forEach(el => el.onchange = () => { const x = TEMPEL[+el.dataset.tpa]; x.cocok = el.value; const c = document.querySelector(`[data-tp="${el.dataset.tpa}"]`); c.disabled = !el.value; c.checked = !!el.value && !sudah.has(el.value); });
-  const isiIni = f.a && !f.m && b.find(x => x.cocok === f.a) ? `<button onclick="tempelKeForm()">Isi Form Area ${esc(f.a)} Saja</button>` : (!f.a && !f.m && b.length === 1 && !b[0].area ? '<button onclick="tempelKeForm()">Isi Form Ini Saja</button>' : '');
+  const isiIni = f.a && !f.m && b.find(x => x.cocok === f.a) ? `<button onclick="tempelKeForm()">Isi Form Area ${esc(f.a)} Saja</button>`
+    : (!f.a && !f.m && b.find(x => x.semua || (b.length === 1 && !x.area)) ? '<button onclick="tempelKeForm()">Isi Form Semua Area</button>' : '');
   $('tpTombol').innerHTML = `${isiIni}<button class="utama" onclick="simpanTempelAI()">Simpan Area yang Dicentang</button>`;
 }
 function tempelKeForm() {
-  const f = saring(), x = TEMPEL.find(y => y.cocok === (f.a || '')) || TEMPEL[0];
+  const f = saring(), x = (!f.a && TEMPEL.find(y => y.semua)) || TEMPEL.find(y => y.cocok === (f.a || '') && !y.semua) || TEMPEL[0];
   const kunci = LAP.jabatan + '|' + LAP.batch + '|' + (f.a || '') + '|' + (f.m || '');
   TEMUAN_EDIT = { kunci, temuan: x.temuan.map(r => ({ ...r })), rekomendasi: x.rekomendasi.map(r => ({ ...r })) };
   tutupTempelAI(); gambarSuara(f);
   $('okTemuan').textContent = 'Terisi dari hasil AI. Periksa lalu tekan Simpan.';
 }
 async function simpanTempelAI() {
-  const pilih = TEMPEL.filter((x, i) => { const c = document.querySelector(`[data-tp="${i}"]`); return c && c.checked && x.cocok; });
+  const pilih = TEMPEL.filter((x, i) => { const c = document.querySelector(`[data-tp="${i}"]`); return c && c.checked && x.cocok && !x.semua; });
   if (!pilih.length) { alert('Belum ada area yang dicentang.'); return; }
   const ganti = pilih.filter(x => temuanArea().some(t => t.area === x.cocok)).map(x => x.cocok);
   if (ganti.length && !confirm(`Temuan tersimpan untuk ${ganti.join(', ')} akan diganti. Lanjutkan?`)) return;
